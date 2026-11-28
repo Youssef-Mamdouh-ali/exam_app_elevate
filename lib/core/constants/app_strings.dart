@@ -48,4 +48,10 @@ class AppStrings {
   static const String invalidPassword = 'Password is not valid';
   static const String passwordsDoNotMatch = 'Passwords do not match';
 
+
+  // Layout
+  static const String exploreTab = 'Explore';
+  static const String resultTab = 'Result';
+  static const String profileTab = 'Profile';
+
 }
