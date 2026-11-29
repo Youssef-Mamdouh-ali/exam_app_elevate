@@ -3,7 +3,7 @@ import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/router/app_routes.dart';
 import 'package:exam_app_elevate/core/utils/app_validators.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/cubit/forget_password_cubit.dart';
-import 'package:exam_app_elevate/features/auth/presentation/forget_password/cubit/forget_password_event.dart';
+import 'package:exam_app_elevate/features/auth/presentation/forget_password/cubit/forget_password_events.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/cubit/forget_password_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,7 +52,7 @@ class _ForgetPasswordBodyState extends State<_ForgetPasswordBody> {
 
     return BlocListener<ForgetPasswordCubit, ForgetPasswordState>(
       listenWhen: (prev, curr) =>
-      prev.sendEmailState.isLoading && !curr.sendEmailState.isLoading,
+          prev.sendEmailState.isLoading && !curr.sendEmailState.isLoading,
       listener: (context, state) {
         final send = state.sendEmailState;
 
@@ -114,12 +114,12 @@ class _ForgetPasswordBodyState extends State<_ForgetPasswordBody> {
                         onPressed: isLoading ? null : _onContinue,
                         child: isLoading
                             ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
-                        )
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
                             : const Text(AppStrings.continueText),
                       ),
                     );

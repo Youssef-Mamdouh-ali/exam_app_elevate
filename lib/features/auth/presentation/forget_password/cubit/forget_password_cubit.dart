@@ -1,10 +1,10 @@
 import 'package:exam_app_elevate/configure/base_response/base_response.dart';
 import 'package:exam_app_elevate/configure/base_state/base_state.dart';
 import 'package:exam_app_elevate/features/auth/domain/use_cases/forgot_password_use_case.dart';
-import 'package:exam_app_elevate/features/auth/presentation/forget_password/cubit/forget_password_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+import 'forget_password_events.dart';
 import 'forget_password_state.dart';
 
 @injectable
@@ -12,7 +12,7 @@ class ForgetPasswordCubit extends Cubit<ForgetPasswordState> {
   final ForgotPasswordUseCase _forgotPasswordUseCase;
 
   ForgetPasswordCubit(this._forgotPasswordUseCase)
-      : super(const ForgetPasswordState());
+    : super(const ForgetPasswordState());
 
   void doEvent(ForgetPasswordEvent event) {
     switch (event) {

@@ -4,8 +4,8 @@ import 'package:exam_app_elevate/features/auth/data/models/auth_response_model.d
 import 'package:exam_app_elevate/features/auth/data/models/forgot_password_request_model.dart';
 import 'package:exam_app_elevate/features/auth/data/models/login_request_model.dart';
 import 'package:exam_app_elevate/features/auth/data/models/register_request_model.dart';
-import 'package:exam_app_elevate/features/auth/data/models/reset_password_request_model.dart';
-import 'package:exam_app_elevate/features/auth/data/models/verify_reset_code_request_model.dart';
+
+
 import 'package:retrofit/retrofit.dart';
 
 part 'auth_api_client.g.dart';
@@ -25,7 +25,6 @@ abstract class AuthApiClient {
 
   @PUT(ApiEndpoints.resetPassword)
   Future<void> resetPassword(@Body() ResetPasswordRequestModel request);
-
 
   @POST(ApiEndpoints.login)
   Future<AuthResponseModel> login(@Body() LoginRequestModel body);

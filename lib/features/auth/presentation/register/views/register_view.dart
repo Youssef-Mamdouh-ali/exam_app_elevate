@@ -158,13 +158,13 @@ class _RegisterViewState extends State<RegisterView> {
                                   context.read<RegisterCubit>().doEvent(
                                     UserRegisterEvent(
                                       RegisterRequestModel(
-                                        username: _userNameController.text,
-                                        firstName: _firstNameController.text,
-                                        lastName: _lastNameController.text,
-                                        email: _emailController.text,
+                                        username: _userNameController.text.trim(),
+                                        firstName: _firstNameController.text.trim(),
+                                        lastName: _lastNameController.text.trim(),
+                                        email: _emailController.text.trim(),
                                         password: _passwordController.text,
                                         rePassword: _confirmPasswordController.text,
-                                        phone: _phoneNumberController.text,
+                                        phone: _phoneNumberController.text.trim(),
                                       ),
                                     ),
                                   );

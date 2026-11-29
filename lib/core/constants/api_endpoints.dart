@@ -8,4 +8,5 @@ class ApiEndpoints {
   static const String resetPassword = '/auth/resetPassword';
   static const String login = '/auth/signin';
   static const String signup='auth/signup';
+
 }
