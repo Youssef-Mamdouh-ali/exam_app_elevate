@@ -1,4 +1,6 @@
 import 'package:exam_app_elevate/core/router/app_routes.dart';
+import 'package:exam_app_elevate/features/auth/presentation/register/views/register_view.dart';
+import 'package:flutter/material.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/forget_password_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/reset_password_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/verify_code_view.dart';
@@ -27,6 +29,11 @@ class AppRouter {
           final email = state.extra as String;
           return ResetPasswordView(email: email);
         },
+
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        builder: (context, state) => const RegisterView(),
       ),
     ],
   );
