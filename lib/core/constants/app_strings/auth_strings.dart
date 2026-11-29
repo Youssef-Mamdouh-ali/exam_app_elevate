@@ -1,6 +1,15 @@
 abstract final class AuthStrings {
   // Login
   static const String login = 'Login';
+  static const String userName = 'User name';
+  static const String enterUserName = 'Enter your user name';
+  static const String firstName = 'First name';
+  static const String enterFirstName = 'Enter your first name';
+  static const String lastName = 'Last name';
+  static const String enterLastName = 'Enter your last name';
+  static const String phoneNumber = 'Phone number';
+  static const String enterPhoneNumber = 'Enter your phone number';
+
   static const String email = 'Email';
   static const String enterEmail = 'Enter your email';
   static const String password = 'Password';
@@ -10,6 +19,7 @@ abstract final class AuthStrings {
   static const String donotHaveAccount = "Don't have an account?";
   static const String signUp = 'Sign up';
   static const String successLogin = 'Success Login';
+  static const String alreadyHaveAccount ='Already have an account?';
 
   // Forget password
   static const String forgetPasswordTitle = 'Forget password';

@@ -51,4 +51,6 @@ static const String enterNewPassword = 'Enter your password';
 static const String confirmPassword = 'Confirm password';
 static const String invalidPassword = 'Password is not valid';
 static const String passwordsDoNotMatch = 'Passwords do not match';
+static const String enterConfirmPassword = 'Enter your confirm password';
+
 }

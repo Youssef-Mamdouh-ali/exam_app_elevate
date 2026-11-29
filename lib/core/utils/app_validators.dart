@@ -1,6 +1,5 @@
 import 'package:exam_app_elevate/core/constants/app_strings/validation_strings.dart';
 
-
 class AppValidators {
   AppValidators._();
 
@@ -11,6 +10,25 @@ class AppValidators {
   static final RegExp _passwordRegex = RegExp(
     r'^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}$',
   );
+  static String? validatePhoneNumber(String? value) {
+    if (value == null || value.isEmpty) {
+      return ValidationStrings.invalidPhoneNumber;
+    }
+    return null;
+  }
+  static String? validateUsername(String? value) {
+    if (value == null || value.isEmpty) {
+      return ValidationStrings.invalidUsername;
+    }
+    return null;
+  }
+
+  static String? validateName(String? value) {
+    if (value == null || value.isEmpty) {
+      return ValidationStrings.invalidName;
+    }
+    return null;
+  }
 
   static bool isValidEmail(String email) => _emailRegex.hasMatch(email.trim());
 

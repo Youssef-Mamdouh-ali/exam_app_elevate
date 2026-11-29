@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-class UserEntity extends Equatable{
+class UserEntity extends Equatable {
   final String? id;
   final String? username;
   final String? firstName;
@@ -10,7 +10,8 @@ class UserEntity extends Equatable{
   final String? role;
   final bool? isVerified;
   final DateTime? createdAt;
-  UserEntity({
+
+  const UserEntity({
     this.id,
     this.username,
     this.firstName,
@@ -23,6 +24,17 @@ class UserEntity extends Equatable{
   });
 
   @override
-  // TODO: implement props
-  List<Object?> get props => [id, username, firstName, lastName, email, phone, role, isVerified, createdAt];
+  List<Object?> get props => [
+    id,
+    username,
+    firstName,
+    lastName,
+    email,
+    phone,
+    role,
+    isVerified,
+    createdAt,
+  ];
 }
+
+

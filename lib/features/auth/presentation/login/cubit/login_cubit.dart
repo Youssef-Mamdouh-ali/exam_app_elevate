@@ -27,37 +27,31 @@ class LoginCubit extends Cubit<LoginState>{
     )
     );
 
-      BaseResponse<AuthEntity> apiResult = await _loginUseCase(
-          email,
-          password,
-          rememberMe: rememberMe
-      );
-      switch (apiResult) {
+    BaseResponse<AuthEntity> apiResult = await _loginUseCase(
+        email,
+        password,
+        rememberMe: rememberMe
+    );
+    switch (apiResult) {
+      case SuccessBaseResponse<AuthEntity>():
+        emit(state.copyWith(
+            userLoginState: state.userLoginState.copyWith(
+                isLoading: false,
+                data: apiResult.data
 
-        case SuccessBaseResponse<AuthEntity>():
-          emit(state.copyWith(
-              userLoginState: state.userLoginState.copyWith(
-                  isLoading: false,
-                  data: apiResult.data
-
-              )
-          )
-          );
-        case ErrorBaseResponse<AuthEntity>():
-          emit(state.copyWith(
-              userLoginState: state.userLoginState.copyWith(
-                  isLoading: false,
-                  errMsg: apiResult.message
-
-
-              )
-          )
-          );
-      }
+            )
+        )
+        );
+      case ErrorBaseResponse<AuthEntity>():
+        emit(state.copyWith(
+            userLoginState: state.userLoginState.copyWith(
+                isLoading: false,
+                errMsg: apiResult.message
 
 
-
+            )
+        )
+        );
     }
-
-
+  }
 }
