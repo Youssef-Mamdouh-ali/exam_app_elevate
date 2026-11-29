@@ -54,4 +54,12 @@ class AppStrings {
   static const String resultTab = 'Result';
   static const String profileTab = 'Profile';
 
+
+  // Explore
+  static const String survey = 'Survey';
+  static const String search = 'Search';
+  static const String browseBySubject = 'Browse by subject';
+  static const String retry = 'Retry';
+  static const String noSubjectsFound = 'No subjects found';
+
 }
