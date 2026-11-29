@@ -20,8 +20,10 @@ class AppValidators {
     }
     return null;
   }
+  static final RegExp _phoneNumberRegex = RegExp(r'^01[0125][0-9]{8}$');
   static String? validatePhoneNumber(String? value) {
-    if (value == null || value.isEmpty) {
+    final phone = value?.trim() ?? '';
+    if (!_phoneNumberRegex.hasMatch(phone)) {
       return AppStrings.invalidPhoneNumber;
     }
     return null;

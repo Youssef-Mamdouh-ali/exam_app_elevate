@@ -1,7 +1,8 @@
+import 'package:equatable/equatable.dart';
 import 'package:exam_app_elevate/configure/base_state/base_state.dart';
 import 'package:exam_app_elevate/features/auth/domain/entities/auth_entity.dart';
 
-class RegisterState{
+class RegisterState extends Equatable{
   BaseState<AuthEntity>? userRegisterState;
 
   RegisterState({this.userRegisterState,
@@ -18,5 +19,8 @@ class RegisterState{
       userRegisterState: userRegisterState ?? this.userRegisterState,
     );
   }
+
+  @override
+  List<Object?> get props =>[userRegisterState];
 
 }
