@@ -42,6 +42,7 @@ import '../../features/auth/presentation/forget_password/cubit/reset_password_cu
 import '../../features/auth/presentation/forget_password/cubit/verify_code_cubit.dart'
     as _i970;
 import '../../features/auth/presentation/login/cubit/login_cubit.dart' as _i179;
+import '../auth_session/auth_session.dart' as _i699;
 import '../dio/api_module.dart' as _i162;
 import '../dio/dio_module.dart' as _i977;
 import '../secure_storage/secure_storage_modul.dart' as _i208;
@@ -55,10 +56,10 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    final dioModule = _$DioModule();
     final secureStorageModule = _$SecureStorageModule();
+    final dioModule = _$DioModule();
     final apiModule = _$ApiModule();
-    gh.singleton<_i361.Dio>(() => dioModule.dio);
+    gh.lazySingleton<_i699.AuthSession>(() => _i699.AuthSession());
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => secureStorageModule.secureStorage,
     );
@@ -66,11 +67,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i959.AuthFakeRemoteDataSource(),
       registerFor: {_dev},
     );
-    gh.singleton<_i541.AuthApiClient>(
-      () => apiModule.authApiClient(gh<_i361.Dio>()),
-    );
     gh.factory<_i485.AuthLocalDataSource>(
       () => _i733.AuthLocalDataSourceImpl(gh<_i558.FlutterSecureStorage>()),
+    );
+    gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i699.AuthSession>()));
+    gh.singleton<_i541.AuthApiClient>(
+      () => apiModule.authApiClient(gh<_i361.Dio>()),
     );
     gh.factory<_i432.AuthRemoteDataSource>(
       () => _i299.AuthRemoteDataSourceImpl(gh<_i541.AuthApiClient>()),
@@ -79,8 +81,15 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i279.AuthRepoImpl(
         gh<_i432.AuthRemoteDataSource>(),
         gh<_i485.AuthLocalDataSource>(),
+        gh<_i699.AuthSession>(),
         gh<_i716.ForgotPasswordRemoteDataSource>(),
       ),
+    );
+    gh.factory<_i1038.LoginUseCase>(
+      () => _i1038.LoginUseCase(gh<_i170.AuthRepo>()),
+    );
+    gh.factory<_i179.LoginCubit>(
+      () => _i179.LoginCubit(gh<_i1038.LoginUseCase>()),
     );
     gh.factory<_i897.ForgotPasswordUseCase>(
       () => _i897.ForgotPasswordUseCase(gh<_i170.AuthRepo>()),
@@ -97,21 +106,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i897.ForgotPasswordUseCase>(),
       ),
     );
-    gh.factory<_i1038.LoginUseCase>(
-      () => _i1038.LoginUseCase(gh<_i170.AuthRepo>()),
-    );
     gh.factory<_i952.ResetPasswordCubit>(
       () => _i952.ResetPasswordCubit(gh<_i169.ResetPasswordUseCase>()),
-    );
-    gh.factory<_i179.LoginCubit>(
-      () => _i179.LoginCubit(gh<_i1038.LoginUseCase>()),
     );
     return this;
   }
 }
 
-class _$DioModule extends _i977.DioModule {}
-
 class _$SecureStorageModule extends _i208.SecureStorageModule {}
+
+class _$DioModule extends _i977.DioModule {}
 
 class _$ApiModule extends _i162.ApiModule {}
