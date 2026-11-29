@@ -1,5 +1,6 @@
 import 'package:exam_app_elevate/configure/di/di.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
+import 'package:exam_app_elevate/core/constants/app_strings/auth_strings.dart';
 import 'package:exam_app_elevate/core/utils/app_validators.dart';
 import 'package:exam_app_elevate/features/auth/data/models/register_request_model.dart';
 import 'package:exam_app_elevate/features/auth/presentation/register/cubit/register_cubit.dart';
@@ -61,9 +62,9 @@ class _RegisterViewState extends State<RegisterView> {
                       TextFormField(
                         controller: _userNameController,
                         validator: AppValidators.validateUsername,
-                        decoration: const InputDecoration(
-                          labelText: AppStrings.userName,
-                          hintText: AppStrings.enterUserName,
+                        decoration: InputDecoration(
+                          labelText: AuthStrings.userName,
+                          hintText: AuthStrings.enterUserName,
                         ),
                       ),
                       const SizedBox(height: 16.0),
@@ -74,8 +75,8 @@ class _RegisterViewState extends State<RegisterView> {
                                 validator: AppValidators.validateName,
                                 controller: _firstNameController,
                                 decoration: const InputDecoration(
-                                  labelText: AppStrings.firstName,
-                                  hintText: AppStrings.enterFirstName,
+                                  labelText: AuthStrings.firstName,
+                                  hintText: AuthStrings.enterFirstName,
                                 ),
                               ),
                             ),
@@ -85,8 +86,8 @@ class _RegisterViewState extends State<RegisterView> {
                                 validator: AppValidators.validateName,
                                 controller: _lastNameController,
                                 decoration: const InputDecoration(
-                                  labelText: AppStrings.lastName,
-                                  hintText: AppStrings.enterLastName,
+                                  labelText: AuthStrings.lastName,
+                                  hintText: AuthStrings.enterLastName,
                                 ),
                               ),
                             ),
@@ -138,8 +139,8 @@ class _RegisterViewState extends State<RegisterView> {
                         controller: _phoneNumberController,
                         keyboardType: TextInputType.phone,
                         decoration: const InputDecoration(
-                          labelText: AppStrings.phoneNumber,
-                          hintText: AppStrings.enterPhoneNumber,
+                          labelText: AuthStrings.phoneNumber,
+                          hintText: AuthStrings.enterPhoneNumber,
                         ),
                       ),
                       const SizedBox(height: 48.0),
@@ -201,7 +202,7 @@ class _RegisterViewState extends State<RegisterView> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Text(AppStrings.alreadyHaveAccount),
+                          const Text(AuthStrings.alreadyHaveAccount),
                           TextButton(
                             onPressed: () {
                               //TODO navigate to login screen

@@ -6,4 +6,5 @@ abstract interface class AuthRemoteDataSource {
 
   Future<BaseResponse<AuthResponseModel>> signUp(RegisterRequestModel model);
 
+  Future<BaseResponse<AuthResponseModel>> login(String email, String password);
 }

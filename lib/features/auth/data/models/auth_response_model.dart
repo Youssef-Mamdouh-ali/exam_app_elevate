@@ -24,3 +24,4 @@ class AuthResponseModel {
 
   Map<String, dynamic> toJson() => _$AuthResponseModelToJson(this);
 }
+

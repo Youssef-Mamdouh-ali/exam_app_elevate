@@ -3,6 +3,7 @@ import 'package:exam_app_elevate/features/auth/data/models/register_request_mode
 import 'package:exam_app_elevate/features/auth/domain/entities/auth_entity.dart';
 
 abstract interface class AuthRepo {
+
   Future<BaseResponse<void>> forgotPassword(String email);
 
   Future<BaseResponse<void>> verifyResetCode(String code);
@@ -10,6 +11,14 @@ abstract interface class AuthRepo {
   Future<BaseResponse<void>> resetPassword(String email, String newPassword);
 
 
+  Future<BaseResponse<AuthEntity>> login(
+      String email,
+      String password,
+      bool rememberMe,
+      );
+
+  Future<BaseResponse<void>> removeToken();
+  Future<BaseResponse<String?>> getToken();
 
   Future<BaseResponse<AuthEntity>> signUp(RegisterRequestModel model);
 

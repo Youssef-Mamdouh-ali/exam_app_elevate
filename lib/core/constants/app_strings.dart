@@ -27,7 +27,6 @@ class AppStrings {
   static const String alreadyHaveAccount = 'Already have an account?';
   static const String invalidName = 'Name is not valid';
   static const String invalidPhoneNumber = 'Phone number is not valid';
-
   // Success
   static const String successLogin = 'Success Login';
 
