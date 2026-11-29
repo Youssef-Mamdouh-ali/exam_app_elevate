@@ -86,7 +86,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i897.ForgotPasswordUseCase>(),
       ),
     );
-    gh.lazySingleton<_i1010.RegisterUseCase>(
+    gh.factory<_i1010.RegisterUseCase>(
       () => _i1010.RegisterUseCase(gh<_i170.AuthRepo>()),
     );
     gh.factory<_i952.ResetPasswordCubit>(
