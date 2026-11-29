@@ -13,15 +13,16 @@ class AppValidators {
   static final RegExp _passwordRegex = RegExp(
     r'^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}$',
   );
-  static String? validatePhoneNumber(String? value) {
-    if (value == null || value.isEmpty) {
-      return AppStrings.invalidName;
-    }
-    return null;
-  }
+
   static String? validateUsername(String? value) {
     if (value == null || value.isEmpty) {
       return ValidationStrings.invalidUsername;
+    }
+    return null;
+  }
+  static String? validateName(String? value) {
+    if (value == null || value.isEmpty) {
+      return ValidationStrings.invalidName;
     }
     return null;
   }
@@ -29,7 +30,7 @@ class AppValidators {
   static String? validatePhoneNumber(String? value) {
     final phone = value?.trim() ?? '';
     if (!_phoneNumberRegex.hasMatch(phone)) {
-      return AppStrings.invalidPhoneNumber;
+      return ValidationStrings.invalidPhoneNumber;
     }
     return null;
   }
@@ -46,10 +47,7 @@ class AppValidators {
     return null;
   }
 
-  static final RegExp _passwordRegex = RegExp(r'^(?=.*[A-Z])(?=.*\d).{6,}$');
 
-  static bool isValidPassword(String password) =>
-      _passwordRegex.hasMatch(password);
 
   static String? password(String? value) {
     if (value == null || !isValidPassword(value)) {
