@@ -2,6 +2,7 @@ import 'package:exam_app_elevate/core/router/app_routes.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/forget_password_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/reset_password_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/verify_code_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/explore/views/explore_view.dart';
 import 'package:exam_app_elevate/layout_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
@@ -38,7 +39,7 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: AppRoutes.explore,
-                builder: (context, state) => Placeholder(),
+                builder: (context, state) => ExploreView(),
               ),
             ],
           ),
