@@ -43,7 +43,11 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) => const Scaffold(),
+        builder: (context, state) => const Scaffold(
+          body: Center(
+            child: Text('Home'),
+          ),
+        ),
       ),
     ],
   );

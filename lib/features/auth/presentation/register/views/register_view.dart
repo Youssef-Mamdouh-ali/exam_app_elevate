@@ -1,6 +1,7 @@
 import 'package:exam_app_elevate/configure/di/di.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/constants/app_strings/auth_strings.dart';
+import 'package:exam_app_elevate/core/router/app_routes.dart';
 import 'package:exam_app_elevate/core/utils/app_validators.dart';
 import 'package:exam_app_elevate/features/auth/data/models/register_request_model.dart';
 import 'package:exam_app_elevate/features/auth/presentation/register/cubit/register_cubit.dart';
@@ -8,6 +9,7 @@ import 'package:exam_app_elevate/features/auth/presentation/register/cubit/regis
 import 'package:exam_app_elevate/features/auth/presentation/register/cubit/register_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -47,7 +49,9 @@ class _RegisterViewState extends State<RegisterView> {
             leading: IconButton(
               icon: const Icon(Icons.arrow_back_ios),
               onPressed: () {
-
+                if (context.canPop()) {
+                  context.pop();
+                }
               },
             ),
             title: const Text(AppStrings.signUp),
@@ -194,7 +198,7 @@ class _RegisterViewState extends State<RegisterView> {
                                 ),
 
                               );
-                              //TODO navigate to home screen
+                             context.push(AppRoutes.home);
                             }
                           }
                       ),
@@ -206,6 +210,7 @@ class _RegisterViewState extends State<RegisterView> {
                           TextButton(
                             onPressed: () {
                               //TODO navigate to login screen
+                              context.push(AppRoutes.login);
                             },
                             child: const Text(AppStrings.login,
                             ),
