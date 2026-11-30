@@ -2,7 +2,11 @@ import 'package:exam_app_elevate/core/router/app_routes.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/forget_password_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/reset_password_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/verify_code_view.dart';
+import 'package:exam_app_elevate/features/exam/domain/entities/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entities/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/presentation/explore/views/explore_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/start_exam/views/start_exam_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/subject_exams/views/subject_exams_view.dart';
 import 'package:exam_app_elevate/layout_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
@@ -29,6 +33,20 @@ class AppRouter {
         builder: (context, state) {
           final email = state.extra as String;
           return ResetPasswordView(email: email);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.subjectExams,
+        builder: (context, state) {
+          final subject = state.extra as SubjectEntity;
+          return SubjectExamsView(subject: subject);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.startExam,
+        builder: (context, state) {
+          final exam = state.extra as ExamEntity;
+          return StartExamView(exam: exam);
         },
       ),
       StatefulShellRoute.indexedStack(
