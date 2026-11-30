@@ -48,12 +48,10 @@ class AppStrings {
   static const String invalidPassword = 'Password is not valid';
   static const String passwordsDoNotMatch = 'Passwords do not match';
 
-
   // Layout
   static const String exploreTab = 'Explore';
   static const String resultTab = 'Result';
   static const String profileTab = 'Profile';
-
 
   // Explore
   static const String survey = 'Survey';
@@ -62,4 +60,18 @@ class AppStrings {
   static const String retry = 'Retry';
   static const String noSubjectsFound = 'No subjects found';
 
+  // Subject exams
+  static const String noExamsAvailable = 'No exams available';
+  static const String question = 'Question';
+  static const String minutes = 'Minutes';
+
+  // Start exam
+  static const String instructions = 'Instructions';
+  static const String start = 'Start';
+  static const List<String> examInstructions = [
+    'Lorem ipsum dolor sit amet consectetur.',
+    'Lorem ipsum dolor sit amet consectetur.',
+    'Lorem ipsum dolor sit amet consectetur.',
+    'Lorem ipsum dolor sit amet consectetur.',
+  ];
 }
