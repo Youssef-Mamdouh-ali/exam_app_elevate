@@ -1,6 +1,5 @@
-
-
 import 'package:dio/dio.dart';
+import 'package:exam_app_elevate/core/constants/Api_headers.dart';
 
 import 'token_provider.dart';
 
@@ -11,15 +10,13 @@ class AuthInterceptor extends Interceptor {
 
   @override
   Future<void> onRequest(
-      RequestOptions options,
-      RequestInterceptorHandler handler,
-      ) async {
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     final token = await _tokenProvider.getToken();
     if (token != null && token.isNotEmpty) {
-      options.headers['token'] = token;
+      options.headers[ApiHeaders.token] = token;
     }
     handler.next(options);
   }
 }
-
-
