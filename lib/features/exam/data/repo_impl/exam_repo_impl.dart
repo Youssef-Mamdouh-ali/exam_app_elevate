@@ -1,5 +1,4 @@
 import 'package:exam_app_elevate/features/exam/data/data_sources/remote/exams_remote_data_source.dart';
-import 'package:exam_app_elevate/features/exam/data/data_sources/remote/subjects_remote_data_source.dart';
 import 'package:exam_app_elevate/features/exam/data/models/exam_model.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_model.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/exam_entity.dart';
@@ -11,14 +10,13 @@ import '../../domain/entities/subject_entity.dart';
 
 @Injectable(as: ExamRepo)
 class ExamRepoImpl implements ExamRepo {
-  final SubjectsRemoteDataSource _subjectsDataSource;
   final ExamsRemoteDataSource _examsRemoteDataSource;
 
-  ExamRepoImpl(this._subjectsDataSource, this._examsRemoteDataSource);
+  ExamRepoImpl(this._examsRemoteDataSource);
 
   @override
   Future<BaseResponse<List<SubjectEntity>>> getAllSubjects() async {
-    final result = await _subjectsDataSource.getAllSubjects();
+    final result = await _examsRemoteDataSource.getAllSubjects();
     switch (result) {
       case SuccessBaseResponse():
         return SuccessBaseResponse(
