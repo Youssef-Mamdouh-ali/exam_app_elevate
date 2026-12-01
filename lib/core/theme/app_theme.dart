@@ -78,10 +78,25 @@ class AppTheme {
         fontWeight: FontWeight.w400,
         color: AppColors.black50,
       ),
-      labelLarge: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w500,
-      ),
+      labelLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: AppColors.lightBlue,
+      indicatorColor: AppColors.blue10,
+      iconTheme: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return IconThemeData(
+          color: selected ? AppColors.blueBase : AppColors.black30,
+        );
+      }),
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return TextStyle(
+          fontSize: 12,
+          fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+          color: selected ? AppColors.blueBase : AppColors.black30,
+        );
+      }),
     ),
   );
 }
