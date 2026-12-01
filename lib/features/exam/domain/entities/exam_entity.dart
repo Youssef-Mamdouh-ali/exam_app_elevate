@@ -1,4 +1,6 @@
-class ExamEntity {
+import 'package:equatable/equatable.dart';
+
+class ExamEntity extends Equatable {
   final String id;
   final String title;
   final int duration;
@@ -12,4 +14,13 @@ class ExamEntity {
     required this.subjectId,
     required this.numberOfQuestions,
   });
+
+  @override
+  List<Object?> get props => [
+    id,
+    title,
+    duration,
+    subjectId,
+    numberOfQuestions,
+  ];
 }
