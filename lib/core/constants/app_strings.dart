@@ -1,6 +1,7 @@
 class AppStrings {
   AppStrings._();
-
+  // Splash
+  static const String splashTitle = 'Exam';
   // Login
   static const String login = 'Login';
   static const String email = 'Email';

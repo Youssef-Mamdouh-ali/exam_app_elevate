@@ -198,7 +198,7 @@ class _RegisterViewState extends State<RegisterView> {
                                 ),
 
                               );
-                             context.push(AppRoutes.home);
+                             context.push(AppRoutes.login);
                             }
                           }
                       ),
