@@ -17,10 +17,6 @@ class QuestionsRemoteDataSourceImpl implements QuestionsRemoteDataSource{
   Future<BaseResponse<List<QuestionModel>>> getQuestions(String examId) {
     return safeApiCall<List<QuestionModel>>(() async {
       final response = await _apiClient.getQuestions(examId);
-
-      log('message: ${response.message}');
-      log('count: ${response.questions?.length}');
-      log('first: ${response.questions?.firstOrNull?.question}');
       return response.questions ?? [];
     });
 

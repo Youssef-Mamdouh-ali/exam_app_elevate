@@ -1,6 +1,28 @@
 class AppStrings {
   AppStrings._();
 
+  //exam
+  static const exam = 'Exam';
+  static const next = 'Next';
+  static const back = 'Back';
+  static const submit = 'Submit';
+  static const cancel = 'Cancel';
+  static const confirm = 'Confirm';
+  static const retry = 'Retry';
+  static const noQuestions = 'No questions found';
+  static const submitExamTitle = 'Submit exam?';
+  static const submitExamMessage = 'Are you sure you want to submit?';
+  static const leaveExamTitle = 'Leave exam?';
+  static const leaveExamMessage = 'Your progress will be lost.';
+  static const timeOut = 'Time out !!';
+  static const viewScore = 'View score';
+  static const questionProgress = 'Question ';
+  static const of = ' of ';
+
+
+
+  static String unansweredMessage(int count) =>
+      'You have $count unanswered question(s). Submit anyway?';
   // Login
   static const String login = 'Login';
   static const String email = 'Email';
