@@ -1,3 +1,26 @@
+import 'package:exam_app_elevate/configure/base_response/base_response.dart';
+import 'package:exam_app_elevate/features/exam/data/data_sources/remote/questions_remote_data_source.dart';
+import 'package:exam_app_elevate/features/exam/data/model/question_model.dart';
+import 'package:exam_app_elevate/features/exam/domain/entities/question_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/repo/exam_repo.dart';
+import 'package:injectable/injectable.dart';
 
-class ExamRepoImpl implements ExamRepo {}
+@Injectable(as: ExamRepo)
+class ExamRepoImpl implements ExamRepo {
+  final QuestionsRemoteDataSource _questionsRemoteDataSource;
+  ExamRepoImpl(this._questionsRemoteDataSource);
+  @override
+  Future<BaseResponse<List<QuestionEntity>>> getQuestions(String examId) async {
+    BaseResponse<List<QuestionModel>> response =
+    await _questionsRemoteDataSource.getQuestions(examId);
+
+    switch (response) {
+      case SuccessBaseResponse<List<QuestionModel>>():
+        final List<QuestionEntity> questions = response.data.map((e)=>
+            e.toEntity()).toList();
+        return SuccessBaseResponse<List<QuestionEntity>>(questions);
+      case ErrorBaseResponse<List<QuestionModel>>():
+        return ErrorBaseResponse<List<QuestionEntity>>.fromError(response.message);
+    }
+  }
+}
