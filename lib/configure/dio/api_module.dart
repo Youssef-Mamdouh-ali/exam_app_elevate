@@ -7,6 +7,8 @@ import 'package:injectable/injectable.dart';
 abstract class ApiModule {
   @singleton
   AuthApiClient authApiClient(Dio dio) => AuthApiClient(dio);
+
   @singleton
   ExamApiClient examApiClient(Dio dio) => ExamApiClient(dio);
+
 }
