@@ -1,0 +1,225 @@
+import 'package:exam_app_elevate/configure/di/di.dart';
+import 'package:exam_app_elevate/core/constants/app_strings.dart';
+import 'package:exam_app_elevate/core/router/app_routes.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_cubit.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_events.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_states.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/exam_confirm_dialog.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/exam_navigation_bar.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/exam_timer.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/question_progress.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/questions_page_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/show_time_out_dialog.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+class ExamQuestionsView extends StatefulWidget {
+  const ExamQuestionsView({super.key});
+
+  @override
+  State<ExamQuestionsView> createState() => _ExamQuestionsViewState();
+}
+
+class _ExamQuestionsViewState extends State<ExamQuestionsView> {
+  static const _examId = '69d980167c82914570305e19';
+  static const _duration = Duration(milliseconds: 300);
+  static const _curve = Curves.easeInOut;
+
+  final _controller = PageController(keepPage: false);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _onNext(BuildContext context, ExamQuestionsStates state) async {
+    final cubit = context.read<ExamQuestionsCubit>();
+
+    if (!state.isLast) {
+      cubit.doEvent(NextQuestion());
+      return;
+    }
+
+    final left = cubit.unansweredCount;
+
+    final ok = await ExamConfirmDialog.show(
+      context,
+      title: AppStrings.submitExamTitle,
+      message: left == 0
+          ? AppStrings.submitExamMessage
+          : AppStrings.unansweredMessage(left),
+    );
+
+    if (ok == true) {
+      cubit.doEvent(SubmitExam());
+    }
+  }
+
+  Future<void> _onLeave(BuildContext context) async {
+    final leave = await ExamConfirmDialog.show(
+      context,
+      title: AppStrings.leaveExamTitle,
+      message: AppStrings.leaveExamMessage,
+      isDestructive: true,
+    );
+
+    if (leave == true && context.mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
+  void _syncPage(int index) {
+    if (!_controller.hasClients) return;
+
+    final current = _controller.page?.round() ?? 0;
+    if (current == index) return;
+
+    if ((current - index).abs() > 1) {
+      _controller.jumpToPage(index);
+    } else {
+      _controller.animateToPage(index, duration: _duration, curve: _curve);
+    }
+  }
+
+  Future<void> _showTimeOutDialog(BuildContext context) {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => ShowTimeOutDialog(),
+    );
+  }
+
+  Future<void> _onResult(
+      BuildContext context,
+      ExamQuestionsStates state,
+      ) async {
+    if (state.isTimeOut) {
+      await _showTimeOutDialog(context);
+      if (!context.mounted) return;
+    }
+
+    if (state.result == null) return;
+
+    final restart = await context.push<bool>(
+      AppRoutes.examScore,
+      extra: {
+        'score': state.result!,
+        'examId': _examId,
+      },
+    );
+
+    if (restart == true && context.mounted) {
+      context.read<ExamQuestionsCubit>().doEvent(GetExamQuestions(_examId));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) =>
+      getIt<ExamQuestionsCubit>()..doEvent(GetExamQuestions(_examId)),
+      child: Builder(
+        builder: (context) {
+          return MultiBlocListener(
+            listeners: [
+              BlocListener<ExamQuestionsCubit, ExamQuestionsStates>(
+                listenWhen: (previous, current) =>
+                previous.result == null && current.result != null,
+                listener: _onResult,
+              ),
+              BlocListener<ExamQuestionsCubit, ExamQuestionsStates>(
+                listenWhen: (p, c) => p.currentIndex != c.currentIndex,
+                listener: (context, state) => _syncPage(state.currentIndex),
+              ),
+            ],
+            child: PopScope(
+              canPop: false,
+              onPopInvokedWithResult: (didPop, _) {
+                if (didPop) return;
+                _onLeave(context);
+              },
+              child: Scaffold(
+                appBar: const ExamTimerAppBar(),
+                body: SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: BlocBuilder<ExamQuestionsCubit, ExamQuestionsStates>(
+                      builder: (context, state) {
+                        final qs = state.questionsState;
+
+                        if (qs.isLoading) {
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        }
+
+                        if (qs.errMsg != null && qs.errMsg!.isNotEmpty) {
+                          return Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(qs.errMsg!, textAlign: TextAlign.center),
+                                const SizedBox(height: 12),
+                                ElevatedButton(
+                                  onPressed: () => context
+                                      .read<ExamQuestionsCubit>()
+                                      .doEvent(GetExamQuestions(_examId)),
+                                  child: const Text(AppStrings.retry),
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+
+                        final questions = qs.data ?? [];
+
+                        if (questions.isEmpty) {
+                          return const Center(
+                            child: Text(AppStrings.noQuestions),
+                          );
+                        }
+
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            QuestionProgress(
+                              current: state.currentIndex + 1,
+                              total: state.total,
+                            ),
+                            const SizedBox(height: 20),
+                            Expanded(
+                              child: QuestionsPageView(
+                                controller: _controller,
+                                questions: questions,
+                                onPageChanged: (i) => context
+                                    .read<ExamQuestionsCubit>()
+                                    .doEvent(QuestionChanged(i)),
+                              ),
+                            ),
+                            ExamNavigationBar(
+                              onBack: state.isFirst
+                                  ? null
+                                  : () => context
+                                  .read<ExamQuestionsCubit>()
+                                  .doEvent(PreviousQuestion()),
+                              onNext: () => _onNext(context, state),
+                              nextLabel: state.isLast
+                                  ? AppStrings.submit
+                                  : AppStrings.next,
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

@@ -10,4 +10,5 @@ abstract class ApiModule {
 
   @singleton
   ExamApiClient examApiClient(Dio dio) => ExamApiClient(dio);
+
 }

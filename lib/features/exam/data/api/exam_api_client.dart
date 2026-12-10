@@ -5,8 +5,11 @@ import 'package:exam_app_elevate/features/exam/data/models/exams_response_model.
 import 'package:exam_app_elevate/features/exam/data/models/subjects_response_model.dart';
 import 'package:retrofit/retrofit.dart';
 
-part 'exam_api_client.g.dart';
+import '../model/question_response_model.dart';
 
+
+
+part 'exam_api_client.g.dart';
 @RestApi()
 abstract class ExamApiClient {
   factory ExamApiClient(Dio dio) = _ExamApiClient;
@@ -16,6 +19,9 @@ abstract class ExamApiClient {
 
   @GET(ApiEndpoints.getAllExams)
   Future<ExamsResponseModel> getExamsBySubject(
-    @Query(ApiParams.subject) String subjectId,
-  );
+      @Query(ApiParams.subject) String subjectId,
+      );
+
+  @GET(ApiEndpoints.getQuestions)
+  Future<QuestionResponse> getQuestions(@Query('exam') String examId);
 }

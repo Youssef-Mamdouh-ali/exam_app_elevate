@@ -11,4 +11,8 @@ class ApiEndpoints {
   // Explore
   static const String getAllSubjects = 'api/v1/subjects';
   static const String getAllExams = 'api/v1/exams';
+
+
+  // Exam
+  static const String getQuestions = 'api/v1/questions';
 }
