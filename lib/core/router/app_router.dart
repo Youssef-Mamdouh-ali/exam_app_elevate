@@ -18,7 +18,7 @@ class AppRouter {
   AppRouter._();
 
   static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.explore,
+    initialLocation: AppRoutes.exam,
     routes: [
       GoRoute(
         path: AppRoutes.forgetPassword,
@@ -59,10 +59,14 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.examScore,
         builder: (context, state) {
-          final score = state.extra as ExamResult;
-          return ExamScoreView(score: score,
-            onShowResults: () {  },
-            onStartAgain: () {  },);
+          final extra = state.extra as Map<String, dynamic>;
+          final score = extra['score'] as ExamResult;
+
+          return ExamScoreView(
+            score: score,
+            onShowResults: () {},
+            onStartAgain: () => context.pop(true),
+          );
         },
       ),
       StatefulShellRoute.indexedStack(

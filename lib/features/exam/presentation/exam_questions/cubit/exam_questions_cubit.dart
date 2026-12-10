@@ -27,10 +27,13 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
 
       case SubmitExam():
         _submit();
+
       case NextQuestion():
         _next();
+
       case PreviousQuestion():
         _previous();
+
       case QuestionChanged():
         _changeQuestion(event.index);
     }
@@ -48,16 +51,26 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
 
   void _changeQuestion(int index) {
     if (index < 0 || index >= state.total) return;
-
     emit(state.copyWith(currentIndex: index));
   }
 
   Future<void> _getQuestions(String examId) async {
+    _timer?.cancel();
+
     emit(state.copyWith(
-      questionsState: state.questionsState.copyWith(isLoading: true),
+      questionsState: state.questionsState.copyWith(
+        isLoading: true,
+        errMsg: null,
+      ),
+      selectedAnswers: {},
+      remainingSeconds: 0,
+      currentIndex: 0,
+      isTimeOut: false,
+      clearResult: true,
     ));
 
     final response = await _getQuestionsUseCase(examId);
+
     switch (response) {
       case SuccessBaseResponse<List<QuestionEntity>>():
         emit(state.copyWith(
@@ -68,7 +81,6 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
         ));
         final list = response.data ?? [];
         if (list.isNotEmpty) _startTimer(list.first.examDuration);
-
 
       case ErrorBaseResponse<List<QuestionEntity>>():
         emit(state.copyWith(
@@ -125,9 +137,7 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
 
     final question = questions[questionIndex];
 
-    if (event.index < 0 || event.index >= question.answers.length) {
-      return;
-    }
+    if (event.index < 0 || event.index >= question.answers.length) return;
 
     final current = Set<int>.from(
       state.selectedAnswers[event.questionId] ?? {},
@@ -143,12 +153,12 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
         ..add(event.index);
     }
 
-    emit(state.copyWith(
-      selectedAnswers: {
-        ...state.selectedAnswers,
-        event.questionId: current,
-      },
-    ));
+    final updatedAnswers = {
+      ...state.selectedAnswers,
+      event.questionId: current,
+    };
+
+    emit(state.copyWith(selectedAnswers: updatedAnswers));
   }
 
   ExamResult _calculateResult() {

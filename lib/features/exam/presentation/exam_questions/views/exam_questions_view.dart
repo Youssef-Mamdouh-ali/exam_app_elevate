@@ -1,14 +1,15 @@
 import 'package:exam_app_elevate/configure/di/di.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
+import 'package:exam_app_elevate/core/router/app_routes.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_cubit.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_events.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_states.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/exam_confirm_dialog.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/exam_navigation_bar.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/exam_timer.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/question_progress.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/questions_page_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widgets/show_time_out_dialog.dart';
-import 'package:exam_app_elevate/features/exam/presentation/exam_score/views/exam_score_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -25,7 +26,7 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
   static const _duration = Duration(milliseconds: 300);
   static const _curve = Curves.easeInOut;
 
-  final _controller = PageController();
+  final _controller = PageController(keepPage: false);
 
   @override
   void dispose() {
@@ -35,68 +36,90 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
 
   Future<void> _onNext(BuildContext context, ExamQuestionsStates state) async {
     final cubit = context.read<ExamQuestionsCubit>();
+
     if (!state.isLast) {
-      cubit.doEvent( NextQuestion());
+      cubit.doEvent(NextQuestion());
       return;
     }
+
     final left = cubit.unansweredCount;
-    final ok = await _confirm(
+
+    final ok = await ExamConfirmDialog.show(
       context,
       title: AppStrings.submitExamTitle,
       message: left == 0
           ? AppStrings.submitExamMessage
           : AppStrings.unansweredMessage(left),
     );
-    if (ok == true) cubit.doEvent( SubmitExam());
+
+    if (ok == true) {
+      cubit.doEvent(SubmitExam());
+    }
+  }
+
+  Future<void> _onLeave(BuildContext context) async {
+    final leave = await ExamConfirmDialog.show(
+      context,
+      title: AppStrings.leaveExamTitle,
+      message: AppStrings.leaveExamMessage,
+      isDestructive: true,
+    );
+
+    if (leave == true && context.mounted) {
+      Navigator.of(context).pop();
+    }
   }
 
   void _syncPage(int index) {
     if (!_controller.hasClients) return;
-    if (_controller.page?.round() == index) return;
-    _controller.animateToPage(index, duration: _duration, curve: _curve);
-  }
 
-  Future<bool?> _confirm(
-      BuildContext context, {
-        required String title,
-        required String message,
-      }) {
-    return showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title),
-        content: Text(message),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text(AppStrings.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text(AppStrings.confirm),
-          ),
-        ],
-      ),
-    );
-  }
+    final current = _controller.page?.round() ?? 0;
+    if (current == index) return;
 
+    if ((current - index).abs() > 1) {
+      _controller.jumpToPage(index);
+    } else {
+      _controller.animateToPage(index, duration: _duration, curve: _curve);
+    }
+  }
 
   Future<void> _showTimeOutDialog(BuildContext context) {
     return showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (dialogContext) {
-        return ShowTimeOutDialog();
-      },
+      builder: (_) => ShowTimeOutDialog(),
     );
   }
 
+  Future<void> _onResult(
+      BuildContext context,
+      ExamQuestionsStates state,
+      ) async {
+    if (state.isTimeOut) {
+      await _showTimeOutDialog(context);
+      if (!context.mounted) return;
+    }
+
+    if (state.result == null) return;
+
+    final restart = await context.push<bool>(
+      AppRoutes.examScore,
+      extra: {
+        'score': state.result!,
+        'examId': _examId,
+      },
+    );
+
+    if (restart == true && context.mounted) {
+      context.read<ExamQuestionsCubit>().doEvent(GetExamQuestions(_examId));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) =>
-      getIt<ExamQuestionsCubit>()..doEvent( GetExamQuestions(_examId)),
+      getIt<ExamQuestionsCubit>()..doEvent(GetExamQuestions(_examId)),
       child: Builder(
         builder: (context) {
           return MultiBlocListener(
@@ -104,19 +127,7 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
               BlocListener<ExamQuestionsCubit, ExamQuestionsStates>(
                 listenWhen: (previous, current) =>
                 previous.result == null && current.result != null,
-                listener: (context, state) async {
-                  if (!context.mounted) return;
-
-                  if (state.isTimeOut) {
-                    await _showTimeOutDialog(context);
-
-                    if (!context.mounted) return;
-                  }
-
-                  final result = state.result;
-                  if (result == null) return;
-                  context.pushNamed('/exam-score',);
-                },
+                listener: _onResult,
               ),
               BlocListener<ExamQuestionsCubit, ExamQuestionsStates>(
                 listenWhen: (p, c) => p.currentIndex != c.currentIndex,
@@ -125,16 +136,9 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
             ],
             child: PopScope(
               canPop: false,
-              onPopInvokedWithResult: (didPop, _) async {
+              onPopInvokedWithResult: (didPop, _) {
                 if (didPop) return;
-                final leave = await _confirm(
-                  context,
-                  title: AppStrings.leaveExamTitle,
-                  message: AppStrings.leaveExamMessage,
-                );
-                if (leave == true && context.mounted) {
-                  Navigator.of(context).pop();
-                }
+                _onLeave(context);
               },
               child: Scaffold(
                 appBar: const ExamTimerAppBar(),

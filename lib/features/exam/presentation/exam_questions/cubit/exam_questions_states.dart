@@ -32,16 +32,16 @@ class ExamQuestionsStates extends Equatable {
     ExamResult? result,
     int? currentIndex,
     bool? isTimeOut,
+    bool clearResult = false,
   }) =>
       ExamQuestionsStates(
         questionsState: questionsState ?? this.questionsState,
         selectedAnswers: selectedAnswers ?? this.selectedAnswers,
         remainingSeconds: remainingSeconds ?? this.remainingSeconds,
-        result: result ?? this.result,
+        result: clearResult ? null : result ?? this.result,
         currentIndex: currentIndex ?? this.currentIndex,
         isTimeOut: isTimeOut ?? this.isTimeOut,
       );
-
   @override
   List<Object?> get props => [
     questionsState,

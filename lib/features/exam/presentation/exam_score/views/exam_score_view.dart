@@ -24,7 +24,9 @@ class ExamScoreView extends StatelessWidget {
       appBar: AppBar(
         title: const Text(AppStrings.examScore),
         centerTitle: false,
-        leading: const BackButton(),
+        leading:IconButton(
+            onPressed: ()=>Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back_ios_new_rounded)),
       ),
       body: SafeArea(
         child: Padding(
