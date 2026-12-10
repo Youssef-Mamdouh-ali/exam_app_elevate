@@ -5,6 +5,8 @@ import 'package:exam_app_elevate/features/exam/data/models/exams_response_model.
 import 'package:exam_app_elevate/features/exam/data/models/subjects_response_model.dart';
 import 'package:retrofit/retrofit.dart';
 
+import '../model/question_response_model.dart';
+
 
 
 part 'exam_api_client.g.dart';

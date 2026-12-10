@@ -6,7 +6,10 @@ import 'package:exam_app_elevate/features/exam/domain/repo/exam_repo.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../configure/base_response/base_response.dart';
+import '../../domain/entities/question_entity.dart';
 import '../../domain/entities/subject_entity.dart';
+import '../data_sources/remote/questions_remote_data_source.dart';
+import '../model/question_model.dart';
 
 @Injectable(as: ExamRepo)
 class ExamRepoImpl implements ExamRepo {

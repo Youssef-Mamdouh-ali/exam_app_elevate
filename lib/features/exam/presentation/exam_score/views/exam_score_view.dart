@@ -1,84 +1,63 @@
+import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/exam_result_entity.dart';
-import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_states.dart';
 import 'package:flutter/material.dart';
 
-class ExamResultView extends StatelessWidget {
-  const ExamResultView({super.key, required this.result});
+import '../widgets/score_actions.dart';
+import '../widgets/score_chart.dart';
+import '../widgets/score_legend.dart';
 
-  final ExamResult result;
+class ExamScoreView extends StatelessWidget {
+  final ExamResult score;
+  final VoidCallback onShowResults;
+  final VoidCallback onStartAgain;
+
+  const ExamScoreView({
+    super.key,
+    required this.score,
+    required this.onShowResults,
+    required this.onStartAgain,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final passed = result.percentage >= 50;
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Result'),
-        automaticallyImplyLeading: false,
+        title: const Text(AppStrings.examScore),
+        centerTitle: false,
+        leading: const BackButton(),
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(16),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                passed ? Icons.emoji_events : Icons.sentiment_dissatisfied,
-                size: 80,
-                color: passed ? Colors.green : Colors.red,
+              Text(
+                AppStrings.yourScore,
+                style: Theme.of(context).textTheme.bodyMedium,
               ),
               const SizedBox(height: 16),
-              Text(
-                '${result.percentage}%',
-                textAlign: TextAlign.center,
-                style: textTheme.displayMedium,
+              Row(
+                children: [
+                  ScoreChart(correct: score.correct, total: score.total),
+                  const SizedBox(width: 32),
+                  Expanded(
+                    child: ScoreLegend(
+                      correct: score.correct,
+                      incorrect: score.wrong,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
-              Text(
-                '${result.correct} / ${result.total}',
-                textAlign: TextAlign.center,
-                style: textTheme.titleLarge,
-              ),
-              const SizedBox(height: 24),
-              _Row(label: 'Correct', value: result.correct, color: Colors.green),
-              const SizedBox(height: 8),
-              _Row(label: 'Wrong', value: result.wrong, color: Colors.red),
-              const SizedBox(height: 32),
-              ElevatedButton(
-                onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
-                child: const Text('Back to home'),
+              const SizedBox(height: 48),
+              ScoreActions(
+                onShowResults: onShowResults,
+                onStartAgain: onStartAgain,
               ),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _Row extends StatelessWidget {
-  const _Row({required this.label, required this.value, required this.color});
-
-  final String label;
-  final int value;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label, style: Theme.of(context).textTheme.bodyLarge),
-        Text(
-          '$value',
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(color: color, fontWeight: FontWeight.bold),
-        ),
-      ],
     );
   }
 }

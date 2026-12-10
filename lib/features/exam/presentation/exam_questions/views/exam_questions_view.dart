@@ -11,6 +11,7 @@ import 'package:exam_app_elevate/features/exam/presentation/exam_questions/widge
 import 'package:exam_app_elevate/features/exam/presentation/exam_score/views/exam_score_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ExamQuestionsView extends StatefulWidget {
   const ExamQuestionsView({super.key});
@@ -114,13 +115,7 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
 
                   final result = state.result;
                   if (result == null) return;
-
-                  Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute(
-                      builder: (_) => ExamResultView(result: result),
-                    ),
-                        (route) => route.isFirst,
-                  );
+                  context.pushNamed('/exam-score',);
                 },
               ),
               BlocListener<ExamQuestionsCubit, ExamQuestionsStates>(

@@ -18,12 +18,18 @@ class AppStrings {
   static const viewScore = 'View score';
   static const questionProgress = 'Question ';
   static const of = ' of ';
-
-
-
   static String unansweredMessage(int count) =>
       'You have $count unanswered question(s). Submit anyway?';
+
+  //ExamScore
+  static const examScore = 'Exam score';
+  static const yourScore = 'Your score';
+  static const correct = 'Correct';
+  static const incorrect = 'Incorrect';
+  static const showResults = 'Show results';
+  static const startAgain = 'Start again';
   // Login
+
   static const String login = 'Login';
   static const String email = 'Email';
   static const String enterEmail = 'Enter your email';
@@ -79,7 +85,6 @@ class AppStrings {
   static const String survey = 'Survey';
   static const String search = 'Search';
   static const String browseBySubject = 'Browse by subject';
-  static const String retry = 'Retry';
   static const String noSubjectsFound = 'No subjects found';
 
   // Subject exams
