@@ -39,10 +39,8 @@ class AuthFakeRemoteDataSource implements ForgotPasswordRemoteDataSource {
   }
 
   @override
-  Future<BaseResponse<void>> resetPassword(
-    String email,
-    String newPassword,
-  ) async {
+  Future<BaseResponse<void>> resetPassword(String email,
+      String newPassword,) async {
     await Future.delayed(const Duration(seconds: 1));
 
     if (email.trim().toLowerCase() != _validEmail) {
