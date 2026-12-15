@@ -9,5 +9,7 @@ class AppRoutes {
   static const String forgetPassword = '/forget-password';
   static const String verifyCode = '/verify-code';
   static const String resetPassword = '/reset-password';
+  static const String profile = '/profile';
+  static const String changePassword = '/change-password';
 
 }
