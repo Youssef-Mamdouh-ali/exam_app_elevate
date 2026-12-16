@@ -55,7 +55,7 @@ class AppRouter {
       ),GoRoute(
         path: AppRoutes.exam,
         builder: (context, state) {
-          final examId = state.extra as String? ?? '69d980167c82914570305e19';
+          final  examId = state.extra as String? ?? '';
           return ExamQuestionsView(examId: examId);
         },
       ),
