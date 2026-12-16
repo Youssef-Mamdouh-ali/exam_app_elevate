@@ -6,6 +6,6 @@ abstract interface class ProfileRemoteDataSource {
   Future<BaseResponse<ProfileResponseModel>> getProfile();
 
   Future<BaseResponse<ProfileResponseModel>> updateProfile(
-      UpdateProfileRequestModel request,
-      );
+    UpdateProfileRequestModel request,
+  );
 }

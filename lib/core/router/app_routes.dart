@@ -11,5 +11,4 @@ class AppRoutes {
   static const String resetPassword = '/reset-password';
   static const String profile = '/profile';
   static const String changePassword = '/change-password';
-
 }

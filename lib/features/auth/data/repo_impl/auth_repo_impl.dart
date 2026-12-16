@@ -16,28 +16,35 @@ class AuthRepoImpl implements AuthRepo {
   final AuthSession authSession;
   final ForgotPasswordRemoteDataSource _forgotPasswordRemoteDataSource;
 
-  AuthRepoImpl(this.authRemoteDataSource,
-      this.authLocalDataSource,
-      this.authSession,
-      this._forgotPasswordRemoteDataSource,);
+  AuthRepoImpl(
+    this.authRemoteDataSource,
+    this.authLocalDataSource,
+    this.authSession,
+    this._forgotPasswordRemoteDataSource,
+  );
 
   @override
   Future<BaseResponse<void>> forgotPassword(String email) {
     return _forgotPasswordRemoteDataSource.forgotPassword(email);
   }
 
-
   @override
-  Future<BaseResponse<AuthEntity>> login(String email, String password,
-      bool rememberMe) async {
+  Future<BaseResponse<AuthEntity>> login(
+    String email,
+    String password,
+    bool rememberMe,
+  ) async {
     BaseResponse<AuthResponseModel> response = await authRemoteDataSource.login(
-        email, password);
+      email,
+      password,
+    );
     switch (response) {
       case SuccessBaseResponse<AuthResponseModel>():
         final AuthEntity user = response.data.toEntity();
         if (rememberMe) {
           final saveTokenResponse = await authLocalDataSource.saveToken(
-              user.token!);
+            user.token!,
+          );
 
           switch (saveTokenResponse) {
             case SuccessBaseResponse<void>():
@@ -49,7 +56,7 @@ class AuthRepoImpl implements AuthRepo {
         } else {
           await authLocalDataSource.removeToken();
         }
-         authSession.setToken(user.token!);
+        authSession.setToken(user.token!);
         return SuccessBaseResponse<AuthEntity>(user);
       case ErrorBaseResponse<AuthResponseModel>():
         return ErrorBaseResponse.fromError(response.message);
@@ -57,7 +64,7 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<BaseResponse<String?>> getToken() async{
+  Future<BaseResponse<String?>> getToken() async {
     final response = await authLocalDataSource.getToken();
     switch (response) {
       case SuccessBaseResponse<String?>():
@@ -77,7 +84,6 @@ class AuthRepoImpl implements AuthRepo {
     return authLocalDataSource.removeToken();
   }
 
-
   @override
   Future<BaseResponse<void>> verifyResetCode(String code) {
     return _forgotPasswordRemoteDataSource.verifyResetCode(code);
@@ -89,10 +95,11 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<BaseResponse<AuthEntity>> signUp(RegisterRequestModel model) async{
-    BaseResponse<AuthResponseModel> response = await authRemoteDataSource.signUp(model);
+  Future<BaseResponse<AuthEntity>> signUp(RegisterRequestModel model) async {
+    BaseResponse<AuthResponseModel> response = await authRemoteDataSource
+        .signUp(model);
 
-    switch(response){
+    switch (response) {
       case SuccessBaseResponse<AuthResponseModel>():
         final AuthEntity auth = response.data.toEntity();
 
@@ -101,5 +108,4 @@ class AuthRepoImpl implements AuthRepo {
         return ErrorBaseResponse<AuthEntity>(response.message);
     }
   }
-
 }

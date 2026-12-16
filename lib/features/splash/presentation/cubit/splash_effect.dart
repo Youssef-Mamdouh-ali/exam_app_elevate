@@ -9,7 +9,7 @@ class NavigateToHome extends SplashEffect {
 
   @override
   // TODO: implement props
-  List<Object?> get props =>[];
+  List<Object?> get props => [];
 }
 
 class NavigateToLogin extends SplashEffect {

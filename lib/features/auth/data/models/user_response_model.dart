@@ -24,7 +24,6 @@ class UserModel {
   @JsonKey(name: "createdAt")
   final DateTime? createdAt;
 
-
   UserModel({
     this.id,
     this.username,
@@ -37,19 +36,20 @@ class UserModel {
     this.createdAt,
   });
 
-  UserEntity toEntity(){
+  UserEntity toEntity() {
     return UserEntity(
-      id: id??'',
-      username: username??'',
-      firstName: firstName??'',
-      lastName: lastName??'',
-      email: email??'',
-      phone: phone??'',
+      id: id ?? '',
+      username: username ?? '',
+      firstName: firstName ?? '',
+      lastName: lastName ?? '',
+      email: email ?? '',
+      phone: phone ?? '',
       role: role,
       isVerified: isVerified,
       createdAt: createdAt,
     );
   }
+
   factory UserModel.fromJson(Map<String, dynamic> json) =>
       _$UserModelFromJson(json);
 

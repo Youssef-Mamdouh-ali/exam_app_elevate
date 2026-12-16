@@ -14,7 +14,7 @@ class VerifyCodeCubit extends Cubit<VerifyCodeState> {
   final ForgotPasswordUseCase _forgotUseCase;
 
   VerifyCodeCubit(this._verifyUseCase, this._forgotUseCase)
-      : super(const VerifyCodeState());
+    : super(const VerifyCodeState());
 
   void doEvent(VerifyCodeEvent event) {
     switch (event) {
@@ -26,9 +26,7 @@ class VerifyCodeCubit extends Cubit<VerifyCodeState> {
   }
 
   Future<void> _verify(String code) async {
-    emit(
-      state.copyWith(verifyState: const BaseState<bool>(isLoading: true)),
-    );
+    emit(state.copyWith(verifyState: const BaseState<bool>(isLoading: true)));
 
     final result = await _verifyUseCase(code);
 
@@ -52,9 +50,7 @@ class VerifyCodeCubit extends Cubit<VerifyCodeState> {
   }
 
   Future<void> _resend(String email) async {
-    emit(
-      state.copyWith(resendState: const BaseState<bool>(isLoading: true)),
-    );
+    emit(state.copyWith(resendState: const BaseState<bool>(isLoading: true)));
 
     final result = await _forgotUseCase(email);
 

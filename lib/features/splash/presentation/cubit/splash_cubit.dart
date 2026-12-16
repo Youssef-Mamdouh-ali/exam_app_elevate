@@ -43,7 +43,7 @@ class SplashCubit extends Cubit<SplashState> {
       final response = await _authRepo.getToken();
       return switch (response) {
         SuccessBaseResponse<String?>(:final data) =>
-        data != null && data.isNotEmpty,
+          data != null && data.isNotEmpty,
         _ => false,
       };
     } catch (error, stackTrace) {

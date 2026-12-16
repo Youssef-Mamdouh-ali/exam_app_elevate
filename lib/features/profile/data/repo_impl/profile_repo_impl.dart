@@ -1,5 +1,4 @@
 import 'package:exam_app_elevate/configure/base_response/base_response.dart';
-import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/constants/app_strings/profile_strings.dart';
 import 'package:exam_app_elevate/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
 import 'package:exam_app_elevate/features/auth/data/models/auth_response_model.dart';
@@ -31,6 +30,7 @@ class ProfileRepoImpl implements ProfileRepo {
         break;
     }
 
+    // Verify the current password by signing in with it.
     final login = await _authRemoteDataSource.login(
       profile.data.email ?? '',
       params.currentPassword,
@@ -38,14 +38,7 @@ class ProfileRepoImpl implements ProfileRepo {
 
     switch (login) {
       case ErrorBaseResponse<AuthResponseModel>():
-        final isConnectionError =
-            login.message == AppStrings.noInternet ||
-            login.message == AppStrings.timeout;
-        return ErrorBaseResponse<void>(
-          isConnectionError
-              ? login.message
-              : ChangePasswordParams.invalidPassword,
-        );
+        return ErrorBaseResponse<void>(login.message);
       case SuccessBaseResponse<AuthResponseModel>():
         break;
     }
@@ -53,6 +46,7 @@ class ProfileRepoImpl implements ProfileRepo {
     final response = await _remoteDataSource.updateProfile(
       UpdateProfileRequestModel(password: params.newPassword),
     );
+
     switch (response) {
       case SuccessBaseResponse<ProfileResponseModel>():
         return SuccessBaseResponse<void>(null);
@@ -88,8 +82,11 @@ class ProfileRepoImpl implements ProfileRepo {
     switch (response) {
       case SuccessBaseResponse<ProfileResponseModel>():
         final user = response.data.user;
-        if (user == null)
-          return ErrorBaseResponse(ProfileStrings.someThingWentWrong);
+        if (user == null) {
+          return ErrorBaseResponse<UserEntity>(
+            ProfileStrings.someThingWentWrong,
+          );
+        }
         return SuccessBaseResponse<UserEntity>(user.toEntity());
       case ErrorBaseResponse<ProfileResponseModel>():
         return ErrorBaseResponse<UserEntity>(response.message);

@@ -10,8 +10,9 @@ class RegisterUseCase {
 
   RegisterUseCase(this.authRepo);
 
-
-  Future<BaseResponse<AuthEntity>> call(RegisterRequestModel requestModel) async {
+  Future<BaseResponse<AuthEntity>> call(
+    RegisterRequestModel requestModel,
+  ) async {
     return await authRepo.signUp(requestModel);
   }
 }

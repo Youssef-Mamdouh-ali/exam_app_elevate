@@ -9,9 +9,11 @@ class LoginUseCase {
 
   LoginUseCase(this.authRepo);
 
-
-  Future<BaseResponse<AuthEntity>> call(String email, String password,
-      {bool rememberMe=false}) async {
+  Future<BaseResponse<AuthEntity>> call(
+    String email,
+    String password, {
+    bool rememberMe = false,
+  }) async {
     return await authRepo.login(email, password, rememberMe);
   }
 }

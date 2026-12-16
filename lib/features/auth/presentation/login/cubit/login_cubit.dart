@@ -7,12 +7,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
-class LoginCubit extends Cubit<LoginState>{
+class LoginCubit extends Cubit<LoginState> {
   final LoginUseCase _loginUseCase;
-  LoginCubit(this._loginUseCase): super(LoginState());
+  LoginCubit(this._loginUseCase) : super(LoginState());
 
-  void doEvent(LoginEvents event){
-    switch(event){
+  void doEvent(LoginEvents event) {
+    switch (event) {
       case UserLoginEvent():
         _login(event.email, event.password, event.rememberMe);
         break;
@@ -20,37 +20,35 @@ class LoginCubit extends Cubit<LoginState>{
   }
 
   Future<void> _login(String email, String password, bool rememberMe) async {
-    emit(state.copyWith(
-        userLoginState: state.userLoginState.copyWith(
-            isLoading: true
-        )
-    )
+    emit(
+      state.copyWith(
+        userLoginState: state.userLoginState.copyWith(isLoading: true),
+      ),
     );
 
     BaseResponse<AuthEntity> apiResult = await _loginUseCase(
-        email,
-        password,
-        rememberMe: rememberMe
+      email,
+      password,
+      rememberMe: rememberMe,
     );
     switch (apiResult) {
       case SuccessBaseResponse<AuthEntity>():
-        emit(state.copyWith(
+        emit(
+          state.copyWith(
             userLoginState: state.userLoginState.copyWith(
-                isLoading: false,
-                data: apiResult.data
-
-            )
-        )
+              isLoading: false,
+              data: apiResult.data,
+            ),
+          ),
         );
       case ErrorBaseResponse<AuthEntity>():
-        emit(state.copyWith(
+        emit(
+          state.copyWith(
             userLoginState: state.userLoginState.copyWith(
-                isLoading: false,
-                errMsg: apiResult.message
-
-
-            )
-        )
+              isLoading: false,
+              errMsg: apiResult.message,
+            ),
+          ),
         );
     }
   }

@@ -1,6 +1,3 @@
-
-
-
 import 'package:exam_app_elevate/core/constants/app_strings/validation_strings.dart';
 
 class AppValidators {
@@ -11,8 +8,10 @@ class AppValidators {
   );
 
   static final RegExp _passwordRegex = RegExp(
-    r'^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}$',
+    r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$',
   );
+
+  static final RegExp _newPasswordRegex = RegExp(r'^[A-Z][a-z0-9]{3,8}$');
 
   static String? validateUsername(String? value) {
     if (value == null || value.isEmpty) {
@@ -20,13 +19,16 @@ class AppValidators {
     }
     return null;
   }
+
   static String? validateName(String? value) {
     if (value == null || value.isEmpty) {
       return ValidationStrings.invalidName;
     }
     return null;
   }
+
   static final RegExp _phoneNumberRegex = RegExp(r'^01[0125][0-9]{8}$');
+
   static String? validatePhoneNumber(String? value) {
     final phone = value?.trim() ?? '';
     if (!_phoneNumberRegex.hasMatch(phone)) {
@@ -47,11 +49,23 @@ class AppValidators {
     return null;
   }
 
-
-
   static String? password(String? value) {
     if (value == null || !isValidPassword(value)) {
       return ValidationStrings.invalidPassword;
+    }
+    return null;
+  }
+
+  static String? newPassword(String? value) {
+    if (value == null || !_newPasswordRegex.hasMatch(value)) {
+      return ValidationStrings.invalidNewPassword;
+    }
+    return null;
+  }
+
+  static String? requiredField(String? value) {
+    if (value == null || value.isEmpty) {
+      return ValidationStrings.fieldRequired;
     }
     return null;
   }

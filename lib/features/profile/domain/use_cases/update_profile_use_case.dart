@@ -4,7 +4,6 @@ import 'package:exam_app_elevate/features/profile/domain/entities/update_profile
 import 'package:exam_app_elevate/features/profile/domain/repo/profile_repo.dart';
 import 'package:injectable/injectable.dart';
 
-
 @injectable
 class UpdateProfileUseCase {
   final ProfileRepo _profileRepo;

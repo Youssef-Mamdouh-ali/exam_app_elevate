@@ -12,16 +12,12 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
   final ChangePasswordUseCase _changePasswordUseCase;
 
   ChangePasswordCubit(this._changePasswordUseCase)
-      : super(const ChangePasswordState());
+    : super(const ChangePasswordState());
 
   void doEvent(ChangePasswordEvent event) {
     switch (event) {
       case SubmitChangePasswordEvent():
         _submit(event);
-      case CurrentPasswordEditedEvent():
-        if (state.changeState.errMsg != null) {
-          emit(state.copyWith(changeState: const BaseState<bool>()));
-        }
     }
   }
 
@@ -36,9 +32,9 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
       case SuccessBaseResponse<void>():
         emit(state.copyWith(changeState: const BaseState<bool>(data: true)));
       case ErrorBaseResponse<void>():
-        emit(state.copyWith(
-          changeState: BaseState<bool>(errMsg: result.message),
-        ));
+        emit(
+          state.copyWith(changeState: BaseState<bool>(errMsg: result.message)),
+        );
     }
   }
 }

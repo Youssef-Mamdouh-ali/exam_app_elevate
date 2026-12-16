@@ -31,7 +31,7 @@ class AppStrings {
   // Success
   static const String successLogin = 'Success Login';
 
-// Errors
+  // Errors
   static const String noInternet =
       'No internet connection, please check your network';
   static const String timeout = 'Connection timed out, please try again';
@@ -40,13 +40,13 @@ class AppStrings {
   static const String unexpectedError = 'Unexpected error, please try again';
   static const String somethingWentWrong = 'Something went wrong';
 
-// Forget password
+  // Forget password
   static const String forgetPasswordTitle = 'Forget password';
   static const String forgetPasswordSubtitle =
       'Please enter your email associated to your account';
   static const String continueText = 'Continue';
 
-// Verify code
+  // Verify code
   static const String emailVerification = 'Email verification';
   static const String verifyCodeSubtitle =
       'Please enter your code that send to your email address';
@@ -54,7 +54,7 @@ class AppStrings {
   static const String resend = 'Resend';
   static const String invalidCode = 'Invalid code';
 
-// Reset password
+  // Reset password
   static const String resetPasswordTitle = 'Reset password';
   static const String resetPasswordSubtitle =
       'Password must not be empty and must contain 6 characters with upper case letter and one number at least';

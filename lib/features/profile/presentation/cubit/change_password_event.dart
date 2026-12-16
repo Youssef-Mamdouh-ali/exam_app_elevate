@@ -7,6 +7,3 @@ class SubmitChangePasswordEvent extends ChangePasswordEvent {
 
   SubmitChangePasswordEvent(this.params);
 }
-
-/// Clears the server error once the user edits the current password.
-class CurrentPasswordEditedEvent extends ChangePasswordEvent {}

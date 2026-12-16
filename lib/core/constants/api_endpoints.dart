@@ -7,7 +7,7 @@ class ApiEndpoints {
   static const String verifyResetCode = 'auth/verifyResetCode';
   static const String resetPassword = 'auth/resetPassword';
   static const String login = 'auth/signin';
-  static const String signup='auth/signup';
+  static const String signup = 'auth/signup';
   static const String profileData = 'auth/profileData';
   static const String updateProfile = 'auth/editProfile';
 }

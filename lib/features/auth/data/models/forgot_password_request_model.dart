@@ -9,5 +9,4 @@ class ForgotPasswordRequestModel {
   ForgotPasswordRequestModel({required this.email});
 
   Map<String, dynamic> toJson() => _$ForgotPasswordRequestModelToJson(this);
-
 }
