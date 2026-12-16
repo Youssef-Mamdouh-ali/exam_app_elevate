@@ -4,6 +4,7 @@ import 'package:exam_app_elevate/configure/base_response/base_response.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/exam_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/question_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_questions_use_case.dart';
+import 'package:exam_app_elevate/features/exam/domain/use_cases/submit_exam_use_case.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_events.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,28 +13,24 @@ import 'package:injectable/injectable.dart';
 @injectable
 class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
   final GetQuestionsUseCase _getQuestionsUseCase;
+  final SubmitExamUseCase _submitExamUseCase;
   Timer? _timer;
 
-  ExamQuestionsCubit(this._getQuestionsUseCase)
+  ExamQuestionsCubit(this._getQuestionsUseCase, this._submitExamUseCase)
       : super(const ExamQuestionsStates());
 
   void doEvent(ExamQuestionsEvents event) {
     switch (event) {
       case GetExamQuestions():
         _getQuestions(event.examId);
-
       case SelectAnswer():
         _selectAnswer(event);
-
       case SubmitExam():
         _submit();
-
       case NextQuestion():
         _next();
-
       case PreviousQuestion():
         _previous();
-
       case QuestionChanged():
         _changeQuestion(event.index);
     }
@@ -41,6 +38,7 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
 
   void _next() {
     if (state.currentIndex >= state.total - 1) return;
+    if (!state.isCurrentAnswered) return;
     emit(state.copyWith(currentIndex: state.currentIndex + 1));
   }
 
@@ -51,6 +49,7 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
 
   void _changeQuestion(int index) {
     if (index < 0 || index >= state.total) return;
+    if (index > state.currentIndex && !state.isCurrentAnswered) return;
     emit(state.copyWith(currentIndex: index));
   }
 
@@ -66,10 +65,14 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
       remainingSeconds: 0,
       currentIndex: 0,
       isTimeOut: false,
+      isSubmitting: false,
       clearResult: true,
+      clearSubmitError: true,
     ));
 
     final response = await _getQuestionsUseCase(examId);
+
+    if (isClosed) return;
 
     switch (response) {
       case SuccessBaseResponse<List<QuestionEntity>>():
@@ -99,107 +102,76 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
 
     emit(state.copyWith(remainingSeconds: minutes * 60));
 
-    _timer = Timer.periodic(
-      const Duration(seconds: 1),
-          (timer) {
-        if (isClosed || state.result != null) {
-          timer.cancel();
-          return;
-        }
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (isClosed || state.result != null) {
+        timer.cancel();
+        return;
+      }
 
-        final left = state.remainingSeconds - 1;
+      final left = state.remainingSeconds - 1;
 
-        if (left <= 0) {
-          timer.cancel();
-
-          emit(state.copyWith(
-            remainingSeconds: 0,
-            result: _calculateResult(),
-            isTimeOut: true,
-          ));
-        } else {
-          emit(state.copyWith(remainingSeconds: left));
-        }
-      },
-    );
+      if (left <= 0) {
+        timer.cancel();
+        emit(state.copyWith(remainingSeconds: 0, isTimeOut: true));
+        _submit();
+      } else {
+        emit(state.copyWith(remainingSeconds: left));
+      }
+    });
   }
 
   void _selectAnswer(SelectAnswer event) {
-    if (state.result != null) return;
+    if (state.result != null || state.isSubmitting || state.isTimeOut) return;
 
-    final questions = state.questionsState.data ?? [];
+    final question = state.currentQuestion;
+    if (question == null) return;
 
-    final questionIndex = questions.indexWhere(
-          (q) => q.id == event.questionId,
-    );
-
-    if (questionIndex == -1) return;
-
-    final question = questions[questionIndex];
-
-    if (event.index < 0 || event.index >= question.answers.length) return;
-
-    final current = Set<int>.from(
-      state.selectedAnswers[event.questionId] ?? {},
-    );
+    final current = [...?state.selectedAnswers[question.id]];
 
     if (event.isMultiple) {
-      if (!current.add(event.index)) {
-        current.remove(event.index);
+      if (current.contains(event.answerKey)) {
+        current.remove(event.answerKey);
+      } else {
+        current.add(event.answerKey);
       }
     } else {
       current
         ..clear()
-        ..add(event.index);
+        ..add(event.answerKey);
     }
 
-    final updatedAnswers = {
-      ...state.selectedAnswers,
-      event.questionId: current,
-    };
-
-    emit(state.copyWith(selectedAnswers: updatedAnswers));
+    emit(state.copyWith(
+      selectedAnswers: {...state.selectedAnswers, question.id: current},
+    ));
   }
 
-  ExamResult _calculateResult() {
+  Future<void> _submit() async {
+    if (state.result != null || state.isSubmitting) return;
+
+    emit(state.copyWith(isSubmitting: true, clearSubmitError: true));
+
     final questions = state.questionsState.data ?? [];
+    final totalSeconds = (questions.firstOrNull?.examDuration ?? 0) * 60;
+    final timeTaken = ((totalSeconds - state.remainingSeconds) / 60).ceil();
 
-    var correct = 0;
-
-    for (final question in questions) {
-      final selected = state.selectedAnswers[question.id] ?? {};
-
-      final selectedKeys = selected
-          .where((index) => index >= 0 && index < question.answers.length)
-          .map((index) => question.answers[index].key)
-          .toSet();
-
-      final correctKeys = question.correctKeys.toSet();
-
-      if (selectedKeys.length == correctKeys.length &&
-          selectedKeys.containsAll(correctKeys)) {
-        correct++;
-      }
-    }
-
-    return ExamResult(
-      correct: correct,
-      wrong: questions.length - correct,
-      total: questions.length,
+    final response = await _submitExamUseCase(
+      questions: questions,
+      selectedAnswers: state.selectedAnswers,
+      timeTaken: timeTaken,
     );
-  }
 
-  void _submit() {
-    if (state.result != null) return;
-    _timer?.cancel();
-    emit(state.copyWith(result: _calculateResult()));
-  }
+    if (isClosed) return;
 
-  int get unansweredCount {
-    final questions = state.questionsState.data ?? [];
-    return questions
-        .where((q) => (state.selectedAnswers[q.id] ?? {}).isEmpty)
-        .length;
+    switch (response) {
+      case SuccessBaseResponse<ExamResult>():
+        _timer?.cancel();
+        emit(state.copyWith(isSubmitting: false, result: response.data));
+      case ErrorBaseResponse<ExamResult>():
+        emit(state.copyWith(
+          isSubmitting: false,
+          submitErrMsg: response.message,
+        ));
+    }
   }
 
   @override

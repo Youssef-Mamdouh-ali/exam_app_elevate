@@ -1,11 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:exam_app_elevate/core/constants/api_endpoints.dart';
 import 'package:exam_app_elevate/core/constants/api_params.dart';
+import 'package:exam_app_elevate/features/exam/data/models/check_questions_request_model.dart';
+import 'package:exam_app_elevate/features/exam/data/models/check_questions_response_model.dart';
 import 'package:exam_app_elevate/features/exam/data/models/exams_response_model.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subjects_response_model.dart';
 import 'package:retrofit/retrofit.dart';
 
-import '../model/question_response_model.dart';
+import '../models/question_response_model.dart';
 
 
 
@@ -24,4 +26,9 @@ abstract class ExamApiClient {
 
   @GET(ApiEndpoints.getQuestions)
   Future<QuestionResponse> getQuestions(@Query('exam') String examId);
+
+  @POST(ApiEndpoints.checkQuestions)
+  Future<CheckQuestionsResponseModel> checkQuestions(
+      @Body() CheckQuestionsRequestModel body,
+      );
 }

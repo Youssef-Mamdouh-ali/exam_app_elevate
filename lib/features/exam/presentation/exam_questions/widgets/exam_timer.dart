@@ -12,15 +12,32 @@ class ExamTimerAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<ExamQuestionsCubit, ExamQuestionsStates, ({int seconds, bool timeOut})>(
+    return const ExamAppBar(timer: ExamTimerText());
+  }
+}
+
+class ExamTimerText extends StatelessWidget {
+  const ExamTimerText({super.key});
+
+  static const _lowTimeSeconds = 180;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<ExamQuestionsCubit, ExamQuestionsStates,
+        ({int seconds, bool timeOut})>(
       selector: (s) => (seconds: s.remainingSeconds, timeOut: s.isTimeOut),
-      builder: (_, v) {
-        final m = (v.seconds ~/ 60).toString().padLeft(2, '0');
-        final s = (v.seconds % 60).toString().padLeft(2, '0');
+      builder: (context, v) {
+        final minutes = (v.seconds ~/ 60).toString().padLeft(2, '0');
+        final seconds = (v.seconds % 60).toString().padLeft(2, '0');
         final started = v.seconds > 0 || v.timeOut;
-        return ExamAppBar(
-          time: started ? '$m:$s' : '--:--',
-          isLow: started && v.seconds <= 180,
+        final isLow = started && v.seconds <= _lowTimeSeconds;
+
+        return Text(
+          started ? '$minutes:$seconds' : '--:--',
+          style: TextStyle(
+            color: isLow ? Colors.red : null,
+            fontWeight: FontWeight.w600,
+          ),
         );
       },
     );

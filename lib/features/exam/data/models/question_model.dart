@@ -1,4 +1,5 @@
 import 'package:exam_app_elevate/features/exam/domain/entities/question_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entities/question_type.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import 'answer_model.dart';
@@ -38,7 +39,7 @@ class QuestionModel {
     id: id,
     question: question,
     answers: answers.map((e) => e.toEntity()).toList(),
-    type: type,
+    type: QuestionType.fromApi(type),
     correct: correct,
     examDuration: exam?.duration ?? 30,
   );

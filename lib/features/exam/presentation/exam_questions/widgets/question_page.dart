@@ -13,8 +13,8 @@ class QuestionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final selected = context.select<ExamQuestionsCubit, Set<int>>(
-          (cubit) => cubit.state.selectedAnswers[question.id] ?? const {},
+    final selectedKeys = context.select<ExamQuestionsCubit, List<String>>(
+          (cubit) => cubit.state.selectedAnswers[question.id] ?? const [],
     );
 
     return ListView(
@@ -23,10 +23,10 @@ class QuestionPage extends StatelessWidget {
         const SizedBox(height: 20),
         OptionsList(
           isMultiple: question.isMultiple,
-          options: question.answers.map((a) => a.answer).toList(),
-          selected: selected,
-          onSelect: (i) => context.read<ExamQuestionsCubit>().doEvent(
-            SelectAnswer(question.id, i, isMultiple: question.isMultiple),
+          answers: question.answers,
+          selectedKeys: selectedKeys,
+          onSelect: (key) => context.read<ExamQuestionsCubit>().doEvent(
+            SelectAnswer(key, isMultiple: question.isMultiple),
           ),
         ),
       ],

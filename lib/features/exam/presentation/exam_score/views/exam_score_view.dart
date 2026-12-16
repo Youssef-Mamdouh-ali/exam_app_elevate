@@ -1,32 +1,38 @@
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
-import 'package:exam_app_elevate/features/exam/domain/entities/exam_result_entity.dart';
+import 'package:exam_app_elevate/core/router/app_routes.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_score/models/exam_score_args.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../widgets/score_actions.dart';
 import '../widgets/score_chart.dart';
 import '../widgets/score_legend.dart';
 
 class ExamScoreView extends StatelessWidget {
-  final ExamResult score;
-  final VoidCallback onShowResults;
-  final VoidCallback onStartAgain;
+  final ExamScoreArgs args;
 
-  const ExamScoreView({
-    super.key,
-    required this.score,
-    required this.onShowResults,
-    required this.onStartAgain,
-  });
+  const ExamScoreView({super.key, required this.args});
+
+  void _onShowResults(BuildContext context) {
+    // TODO: ResultScreen
+  }
+
+  void _onStartAgain(BuildContext context) {
+    context.pushReplacement(AppRoutes.exam, extra: args.examId);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final score = args.score;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(AppStrings.examScore),
         centerTitle: false,
-        leading:IconButton(
-            onPressed: ()=>Navigator.pop(context),
-            icon: const Icon(Icons.arrow_back_ios_new_rounded)),
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded),
+        ),
       ),
       body: SafeArea(
         child: Padding(
@@ -53,8 +59,8 @@ class ExamScoreView extends StatelessWidget {
               ),
               const SizedBox(height: 48),
               ScoreActions(
-                onShowResults: onShowResults,
-                onStartAgain: onStartAgain,
+                onShowResults: () => _onShowResults(context),
+                onStartAgain: () => _onStartAgain(context),
               ),
             ],
           ),

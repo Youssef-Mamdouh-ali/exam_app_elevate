@@ -6,6 +6,7 @@ import 'package:exam_app_elevate/features/exam/domain/entities/exam_entity.dart'
 import 'package:exam_app_elevate/features/exam/domain/entities/exam_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/views/exam_questions_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_score/models/exam_score_args.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_score/views/exam_score_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/explore/views/explore_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/start_exam/views/start_exam_view.dart';
@@ -51,23 +52,17 @@ class AppRouter {
           final exam = state.extra as ExamEntity;
           return StartExamView(exam: exam);
         },
-      ),
-      GoRoute(
+      ),GoRoute(
         path: AppRoutes.exam,
-        builder: (context, state) => const ExamQuestionsView(),
+        builder: (context, state) {
+          final examId = state.extra as String? ?? '69d980167c82914570305e19';
+          return ExamQuestionsView(examId: examId);
+        },
       ),
       GoRoute(
         path: AppRoutes.examScore,
-        builder: (context, state) {
-          final extra = state.extra as Map<String, dynamic>;
-          final score = extra['score'] as ExamResult;
-
-          return ExamScoreView(
-            score: score,
-            onShowResults: () {},
-            onStartAgain: () => context.pop(true),
-          );
-        },
+        builder: (context, state) =>
+            ExamScoreView(args: state.extra as ExamScoreArgs),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

@@ -1,3 +1,4 @@
+import 'package:exam_app_elevate/features/exam/domain/entities/answer_entity.dart';
 import 'package:flutter/material.dart';
 
 import 'option_tile.dart';
@@ -5,30 +6,33 @@ import 'option_tile.dart';
 class OptionsList extends StatelessWidget {
   const OptionsList({
     super.key,
-    required this.options,
+    required this.answers,
     required this.isMultiple,
     required this.onSelect,
-    this.selected = const {},
+    this.selectedKeys = const [],
   });
 
-  final List<String> options;
+  final List<AnswerEntity> answers;
   final bool isMultiple;
-  final Set<int> selected;
-  final ValueChanged<int> onSelect;
+  final List<String> selectedKeys;
+  final ValueChanged<String> onSelect;
 
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: options.length,
+      itemCount: answers.length,
       separatorBuilder: (_, __) => const SizedBox(height: 12),
-      itemBuilder: (_, i) => OptionTile(
-        text: options[i],
-        isMultiple: isMultiple,
-        isSelected: selected.contains(i),
-        onTap: () => onSelect(i),
-      ),
+      itemBuilder: (_, i) {
+        final answer = answers[i];
+        return OptionTile(
+          text: answer.answer,
+          isMultiple: isMultiple,
+          isSelected: selectedKeys.contains(answer.key),
+          onTap: () => onSelect(answer.key),
+        );
+      },
     );
   }
 }

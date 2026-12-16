@@ -1,7 +1,10 @@
 import 'package:exam_app_elevate/features/exam/data/data_sources/remote/exams_remote_data_source.dart';
-import 'package:exam_app_elevate/features/exam/data/models/exam_model.dart';
+import 'package:exam_app_elevate/features/exam/data/models/check_questions_request_model.dart';
+import 'package:exam_app_elevate/features/exam/data/models/check_questions_response_model.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_model.dart';
+import 'package:exam_app_elevate/features/exam/domain/entities/answer_submission.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entities/exam_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/repo/exam_repo.dart';
 import 'package:injectable/injectable.dart';
 
@@ -9,7 +12,7 @@ import '../../../../configure/base_response/base_response.dart';
 import '../../domain/entities/question_entity.dart';
 import '../../domain/entities/subject_entity.dart';
 import '../data_sources/remote/questions_remote_data_source.dart';
-import '../model/question_model.dart';
+import '../models/question_model.dart';
 
 @Injectable(as: ExamRepo)
 class ExamRepoImpl implements ExamRepo {
@@ -59,4 +62,34 @@ class ExamRepoImpl implements ExamRepo {
         return ErrorBaseResponse<List<QuestionEntity>>.fromError(response.message);
     }
   }
+
+
+  @override
+  Future<BaseResponse<ExamResult>> checkQuestions(
+      List<AnswerSubmission> answers,
+      int timeTaken,
+      ) async {
+    final body = CheckQuestionsRequestModel(
+      answers: answers
+          .map(
+            (a) => AnswerSubmissionModel(
+          questionId: a.questionId,
+          correct: a.answer,
+        ),
+      )
+          .toList(),
+      time: timeTaken,
+    );
+
+    final response = await _questionsRemoteDataSource.checkQuestions(body);
+
+    switch (response) {
+      case SuccessBaseResponse<CheckQuestionsResponseModel>():
+        final data = response.data;
+        return SuccessBaseResponse<ExamResult>(data.toEntity());
+      case ErrorBaseResponse<CheckQuestionsResponseModel>():
+        return ErrorBaseResponse<ExamResult>.fromError( response.message);
+    }
+  }
+
 }

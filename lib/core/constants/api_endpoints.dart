@@ -15,4 +15,5 @@ class ApiEndpoints {
 
   // Exam
   static const String getQuestions = 'api/v1/questions';
+  static const checkQuestions = 'api/v1/questions/check';
 }
