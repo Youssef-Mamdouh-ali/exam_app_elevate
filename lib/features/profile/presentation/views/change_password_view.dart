@@ -5,6 +5,7 @@ import 'package:exam_app_elevate/features/profile/domain/entities/change_passwor
 import 'package:exam_app_elevate/features/profile/presentation/cubit/change_password_cubit.dart';
 import 'package:exam_app_elevate/features/profile/presentation/cubit/change_password_event.dart';
 import 'package:exam_app_elevate/features/profile/presentation/cubit/change_password_state.dart';
+import 'package:exam_app_elevate/features/profile/presentation/widgets/password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -36,10 +37,6 @@ class _ChangePasswordContentState extends State<_ChangePasswordContent> {
   final _newController = TextEditingController();
   final _confirmController = TextEditingController();
 
-  bool _obscureCurrent = true;
-  bool _obscureNew = true;
-  bool _obscureConfirm = true;
-
   @override
   void dispose() {
     _currentController.dispose();
@@ -56,6 +53,7 @@ class _ChangePasswordContentState extends State<_ChangePasswordContent> {
         ChangePasswordParams(
           currentPassword: _currentController.text,
           newPassword: _newController.text,
+          rePassword: _confirmController.text,
         ),
       ),
     );
@@ -65,7 +63,7 @@ class _ChangePasswordContentState extends State<_ChangePasswordContent> {
   Widget build(BuildContext context) {
     return BlocListener<ChangePasswordCubit, ChangePasswordState>(
       listenWhen: (previous, current) =>
-          previous.changeState.isLoading && !current.changeState.isLoading,
+      previous.changeState.isLoading && !current.changeState.isLoading,
       listener: (context, state) {
         final errorMessage = state.changeState.errMsg;
         final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
@@ -88,75 +86,29 @@ class _ChangePasswordContentState extends State<_ChangePasswordContent> {
             key: _formKey,
             child: Column(
               children: [
-                TextFormField(
+                PasswordField(
                   controller: _currentController,
-                  obscureText: _obscureCurrent,
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  label: ProfileStrings.currentPassword,
                   validator: AppValidators.requiredField,
-                  decoration: InputDecoration(
-                    labelText: ProfileStrings.currentPassword,
-                    hintText: ProfileStrings.currentPassword,
-                    floatingLabelBehavior: FloatingLabelBehavior.always,
-                    border: const OutlineInputBorder(),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscureCurrent
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                      ),
-                      onPressed: () =>
-                          setState(() => _obscureCurrent = !_obscureCurrent),
-                    ),
-                  ),
                 ),
                 const SizedBox(height: 16),
-                TextFormField(
+                PasswordField(
                   controller: _newController,
-                  obscureText: _obscureNew,
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  validator: AppValidators.newPassword,
+                  label: ProfileStrings.newPassword,
+                  validator: AppValidators.password,
                   onChanged: (_) {
                     if (_confirmController.text.isNotEmpty) {
                       _confirmFieldKey.currentState?.validate();
                     }
                   },
-                  decoration: InputDecoration(
-                    labelText: ProfileStrings.newPassword,
-                    hintText: ProfileStrings.newPassword,
-                    floatingLabelBehavior: FloatingLabelBehavior.always,
-                    border: const OutlineInputBorder(),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscureNew ? Icons.visibility_off : Icons.visibility,
-                      ),
-                      onPressed: () =>
-                          setState(() => _obscureNew = !_obscureNew),
-                    ),
-                  ),
                 ),
                 const SizedBox(height: 16),
-                TextFormField(
-                  key: _confirmFieldKey,
+                PasswordField(
+                  fieldKey: _confirmFieldKey,
                   controller: _confirmController,
-                  obscureText: _obscureConfirm,
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  label: ProfileStrings.confirmPassword,
                   validator: (value) =>
                       AppValidators.confirmPassword(_newController.text)(value),
-                  decoration: InputDecoration(
-                    labelText: ProfileStrings.confirmPassword,
-                    hintText: ProfileStrings.confirmPassword,
-                    floatingLabelBehavior: FloatingLabelBehavior.always,
-                    border: const OutlineInputBorder(),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscureConfirm
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                      ),
-                      onPressed: () =>
-                          setState(() => _obscureConfirm = !_obscureConfirm),
-                    ),
-                  ),
                 ),
                 const SizedBox(height: 40),
                 ListenableBuilder(
@@ -168,12 +120,12 @@ class _ChangePasswordContentState extends State<_ChangePasswordContent> {
                   builder: (context, _) {
                     final isFilled =
                         _currentController.text.isNotEmpty &&
-                        _newController.text.isNotEmpty &&
-                        _confirmController.text.isNotEmpty;
+                            _newController.text.isNotEmpty &&
+                            _confirmController.text.isNotEmpty;
 
                     return BlocBuilder<
-                      ChangePasswordCubit,
-                      ChangePasswordState
+                        ChangePasswordCubit,
+                        ChangePasswordState
                     >(
                       builder: (context, state) {
                         final isLoading = state.changeState.isLoading;

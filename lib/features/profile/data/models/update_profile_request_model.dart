@@ -9,7 +9,6 @@ class UpdateProfileRequestModel {
   final String? lastName;
   final String? email;
   final String? phone;
-  final String? password;
 
   UpdateProfileRequestModel({
     this.username,
@@ -17,7 +16,6 @@ class UpdateProfileRequestModel {
     this.lastName,
     this.email,
     this.phone,
-    this.password,
   });
 
   Map<String, dynamic> toJson() => _$UpdateProfileRequestModelToJson(this);

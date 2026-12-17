@@ -29,38 +29,37 @@ class _EditProfileContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<EditProfileCubit, EditProfileState>(
-      buildWhen: (previous, current) =>
-          previous.profileState != current.profileState,
-      builder: (context, state) {
-        if (state.profileState.data != null) {
-          return _EditProfileForm(user: state.profileState.data!);
-        }
+    return Scaffold(
+      appBar: AppBar(title: const Text(ProfileStrings.editProfile)),
+      body: BlocBuilder<EditProfileCubit, EditProfileState>(
+        buildWhen: (previous, current) =>
+            previous.profileState != current.profileState,
+        builder: (context, state) {
+          final profile = state.profileState;
 
-        final errorMessage = state.profileState.errMsg;
+          if (profile.isLoading) {
+            return const Center(child: CircularProgressIndicator());
+          }
 
-        return Scaffold(
-          appBar: AppBar(title: const Text(ProfileStrings.editProfile)),
-          body: Center(
-            child: errorMessage == null
-                ? const CircularProgressIndicator()
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(errorMessage),
-                      TextButton(
-                        onPressed: () {
-                          context.read<EditProfileCubit>().doEvent(
-                            LoadProfileEvent(),
-                          );
-                        },
-                        child: const Text(ProfileStrings.retry),
-                      ),
-                    ],
+          final user = profile.data;
+          if (user != null) return _EditProfileForm(user: user);
+
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(profile.errMsg ?? ProfileStrings.someThingWentWrong),
+                TextButton(
+                  onPressed: () => context.read<EditProfileCubit>().doEvent(
+                    LoadProfileEvent(),
                   ),
-          ),
-        );
-      },
+                  child: const Text(ProfileStrings.retry),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -90,17 +89,13 @@ class _EditProfileFormState extends State<_EditProfileForm> {
     _userNameController = TextEditingController(
       text: widget.user.username ?? '',
     );
-
     _firstNameController = TextEditingController(
       text: widget.user.firstName ?? '',
     );
-
     _lastNameController = TextEditingController(
       text: widget.user.lastName ?? '',
     );
-
     _emailController = TextEditingController(text: widget.user.email ?? '');
-
     _phoneController = TextEditingController(text: widget.user.phone ?? '');
   }
 
@@ -111,11 +106,10 @@ class _EditProfileFormState extends State<_EditProfileForm> {
     _lastNameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
-
     super.dispose();
   }
 
-  void _onChanged(String value) {
+  void _onFormChanged() {
     context.read<EditProfileCubit>().doEvent(
       ProfileFieldsChangedEvent(
         UserEntity(
@@ -131,6 +125,11 @@ class _EditProfileFormState extends State<_EditProfileForm> {
         ),
       ),
     );
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+    context.read<EditProfileCubit>().doEvent(SubmitProfileEvent());
   }
 
   @override
@@ -149,129 +148,98 @@ class _EditProfileFormState extends State<_EditProfileForm> {
             ),
           );
       },
-      child: Scaffold(
-        appBar: AppBar(title: const Text(ProfileStrings.editProfile)),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Form(
-            key: _formKey,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            child: Column(
-              children: [
-                const CircleAvatar(
-                  radius: 40,
-                  child: Icon(Icons.person, size: 40),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: _formKey,
+          onChanged: _onFormChanged,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Column(
+            children: [
+              const CircleAvatar(
+                radius: 40,
+                child: Icon(Icons.person, size: 40),
+              ),
+              const SizedBox(height: 24),
+              TextFormField(
+                controller: _userNameController,
+                validator: AppValidators.validateUsername,
+                decoration: const InputDecoration(
+                  labelText: AuthStrings.userName,
                 ),
-
-                const SizedBox(height: 24),
-
-                TextFormField(
-                  controller: _userNameController,
-                  onChanged: _onChanged,
-                  validator: AppValidators.validateUsername,
-                  decoration: const InputDecoration(
-                    labelText: AuthStrings.userName,
-                  ),
-                ),
-
-                const SizedBox(height: 16),
-
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: TextFormField(
-                        controller: _firstNameController,
-                        onChanged: _onChanged,
-                        validator: AppValidators.validateName,
-                        decoration: const InputDecoration(
-                          labelText: AuthStrings.firstName,
-                        ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      controller: _firstNameController,
+                      validator: AppValidators.validateName,
+                      decoration: const InputDecoration(
+                        labelText: AuthStrings.firstName,
                       ),
                     ),
-
-                    const SizedBox(width: 16),
-
-                    Expanded(
-                      child: TextFormField(
-                        controller: _lastNameController,
-                        onChanged: _onChanged,
-                        validator: AppValidators.validateName,
-                        decoration: const InputDecoration(
-                          labelText: AuthStrings.lastName,
-                        ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: TextFormField(
+                      controller: _lastNameController,
+                      validator: AppValidators.validateName,
+                      decoration: const InputDecoration(
+                        labelText: AuthStrings.lastName,
                       ),
                     ),
-                  ],
-                ),
-
-                const SizedBox(height: 16),
-
-                TextFormField(
-                  controller: _emailController,
-                  onChanged: _onChanged,
-                  validator: AppValidators.email,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: AppStrings.email,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _emailController,
+                validator: AppValidators.email,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(labelText: AppStrings.email),
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                initialValue: ProfileStrings.passwordMask,
+                readOnly: true,
+                decoration: InputDecoration(
+                  labelText: AppStrings.password,
+                  suffixIcon: TextButton(
+                    onPressed: () => context.push(AppRoutes.changePassword),
+                    child: const Text(ProfileStrings.change),
                   ),
                 ),
-
-                const SizedBox(height: 16),
-
-                TextFormField(
-                  initialValue: ProfileStrings.passwordMask,
-                  readOnly: true,
-                  decoration: InputDecoration(
-                    labelText: AppStrings.password,
-                    suffixIcon: TextButton(
-                      onPressed: () {
-                        context.push(AppRoutes.changePassword);
-                      },
-                      child: const Text(ProfileStrings.change),
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _phoneController,
+                validator: AppValidators.validatePhoneNumber,
+                keyboardType: TextInputType.phone,
+                decoration: const InputDecoration(
+                  labelText: AuthStrings.phoneNumber,
+                ),
+              ),
+              const SizedBox(height: 32),
+              BlocBuilder<EditProfileCubit, EditProfileState>(
+                builder: (context, state) {
+                  final isLoading = state.updateState.isLoading;
+                  return SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: state.hasChanges && !isLoading
+                          ? _submit
+                          : null,
+                      child: isLoading
+                          ? const CircularProgressIndicator()
+                          : const Text(ProfileStrings.update),
                     ),
-                  ),
-                ),
-
-                const SizedBox(height: 16),
-
-                TextFormField(
-                  controller: _phoneController,
-                  onChanged: _onChanged,
-                  validator: AppValidators.validatePhoneNumber,
-                  keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(
-                    labelText: AuthStrings.phoneNumber,
-                  ),
-                ),
-
-                const SizedBox(height: 32),
-
-                BlocBuilder<EditProfileCubit, EditProfileState>(
-                  builder: (context, state) {
-                    return SizedBox(
-                      width: double.infinity,
-                      height: 50,
-                      child: ElevatedButton(
-                        onPressed:
-                            state.hasChanges && !state.updateState.isLoading
-                            ? () {
-                                if (_formKey.currentState!.validate()) {
-                                  context.read<EditProfileCubit>().doEvent(
-                                    SubmitProfileEvent(),
-                                  );
-                                }
-                              }
-                            : null,
-                        child: state.updateState.isLoading
-                            ? const CircularProgressIndicator()
-                            : const Text(ProfileStrings.update),
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
       ),

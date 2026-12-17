@@ -10,4 +10,5 @@ class ApiEndpoints {
   static const String signup = 'auth/signup';
   static const String profileData = 'auth/profileData';
   static const String updateProfile = 'auth/editProfile';
+  static const String changePassword = 'auth/changePassword';
 }
