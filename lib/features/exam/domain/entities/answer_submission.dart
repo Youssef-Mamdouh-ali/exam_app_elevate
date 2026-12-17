@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
 
-class AnswerSubmission extends Equatable {
+class AnswerSubmissionParams  extends Equatable {
   final String questionId;
   final String answer;
 
-  const AnswerSubmission({required this.questionId, required this.answer});
+  const AnswerSubmissionParams ({required this.questionId, required this.answer});
 
   @override
   // TODO: implement props

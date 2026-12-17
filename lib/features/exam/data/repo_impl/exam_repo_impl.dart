@@ -66,7 +66,7 @@ class ExamRepoImpl implements ExamRepo {
 
   @override
   Future<BaseResponse<ExamResult>> checkQuestions(
-      List<AnswerSubmission> answers,
+      List<AnswerSubmissionParams > answers,
       int timeTaken,
       ) async {
     final body = CheckQuestionsRequestModel(
