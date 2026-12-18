@@ -7,14 +7,12 @@ import 'package:exam_app_elevate/features/auth/data/models/register_request_mode
 import 'package:exam_app_elevate/features/auth/data/models/reset_password_request_model.dart';
 import 'package:exam_app_elevate/features/auth/data/models/verify_reset_code_request_model.dart';
 
-
 import 'package:retrofit/retrofit.dart';
 
 part 'auth_api_client.g.dart';
 
 @RestApi()
 abstract class AuthApiClient {
-
   factory AuthApiClient(Dio dio) = _AuthApiClient;
 
   @POST(ApiEndpoints.signup)

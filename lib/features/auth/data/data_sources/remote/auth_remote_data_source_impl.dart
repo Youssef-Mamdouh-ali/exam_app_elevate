@@ -14,22 +14,21 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   AuthRemoteDataSourceImpl(this._authApiClint);
 
   @override
-  Future<BaseResponse<AuthResponseModel>> login(String email,
-      String password) async {
+  Future<BaseResponse<AuthResponseModel>> login(
+    String email,
+    String password,
+  ) async {
     return safeApiCall<AuthResponseModel>(
-          () =>
-          _authApiClint.login(
-            LoginRequestModel(email: email, password: password),
-          ),
+      () => _authApiClint.login(
+        LoginRequestModel(email: email, password: password),
+      ),
     );
   }
 
   @override
   Future<BaseResponse<AuthResponseModel>> signUp(
-      RegisterRequestModel model) async {
-    return safeApiCall<AuthResponseModel>(
-          () => _authApiClint.signUp(model),
-    );
+    RegisterRequestModel model,
+  ) async {
+    return safeApiCall<AuthResponseModel>(() => _authApiClint.signUp(model));
   }
-
 }

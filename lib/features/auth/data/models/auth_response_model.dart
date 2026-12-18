@@ -13,10 +13,7 @@ class AuthResponseModel {
   AuthResponseModel({this.message, this.token, this.user});
 
   AuthEntity toEntity() {
-    return AuthEntity(
-      token: token,
-      user: user?.toEntity(),
-    );
+    return AuthEntity(token: token, user: user?.toEntity());
   }
 
   factory AuthResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -24,4 +21,3 @@ class AuthResponseModel {
 
   Map<String, dynamic> toJson() => _$AuthResponseModelToJson(this);
 }
-

@@ -1,11 +1,13 @@
 import 'package:exam_app_elevate/core/router/app_routes.dart';
-import 'package:exam_app_elevate/features/auth/presentation/login/views/login_view.dart';
-import 'package:exam_app_elevate/features/auth/presentation/register/views/register_view.dart';
-import 'package:exam_app_elevate/features/splash/presentation/views/splash_view.dart';
-import 'package:flutter/material.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/forget_password_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/reset_password_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/verify_code_view.dart';
+import 'package:exam_app_elevate/features/auth/presentation/login/views/login_view.dart';
+import 'package:exam_app_elevate/features/auth/presentation/register/views/register_view.dart';
+import 'package:exam_app_elevate/features/profile/presentation/views/change_password_view.dart';
+import 'package:exam_app_elevate/features/profile/presentation/views/edit_profile_view.dart';
+import 'package:exam_app_elevate/features/splash/presentation/views/splash_view.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
@@ -46,13 +48,29 @@ class AppRouter {
         path: AppRoutes.register,
         builder: (context, state) => const RegisterView(),
       ),
+      // GoRoute(
+      //   path: AppRoutes.home,
+      //   builder: (context, state) =>
+      //       const Scaffold(body: Center(child: Text('Home'))),
+      // ),
       GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) => const Scaffold(
+        builder: (context, state) => Scaffold(
           body: Center(
-            child: Text('Home'),
+            child: ElevatedButton(
+              onPressed: () => context.push(AppRoutes.profile),
+              child: const Text('Profile'),
+            ),
           ),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        builder: (context, state) => const EditProfileView(),
+      ),
+      GoRoute(
+        path: AppRoutes.changePassword,
+        builder: (context, state) => const ChangePasswordView(),
       ),
     ],
   );

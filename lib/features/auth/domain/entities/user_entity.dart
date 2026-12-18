@@ -36,5 +36,3 @@ class UserEntity extends Equatable {
     createdAt,
   ];
 }
-
-

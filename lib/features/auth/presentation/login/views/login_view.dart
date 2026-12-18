@@ -1,5 +1,3 @@
-
-
 import 'package:exam_app_elevate/configure/di/di.dart';
 import 'package:exam_app_elevate/core/constants/app_colors.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
@@ -34,150 +32,146 @@ class _LoginViewState extends State<LoginView> {
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return BlocProvider<LoginCubit>(
-        create: (context)=>getIt<LoginCubit>(),
-        child: GestureDetector(
-          onTap: ()=> FocusScope.of(context).unfocus(),
-          child: Scaffold(
-
-              appBar: AppBar(
-                title: const Text(AppStrings.login,
-                    style: TextStyle(
-                      fontFamily: AppStrings.fontName,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
-                    )),
+      create: (context) => getIt<LoginCubit>(),
+      child: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text(
+              AppStrings.login,
+              style: TextStyle(
+                fontFamily: AppStrings.fontName,
+                fontSize: 20,
+                fontWeight: FontWeight.w500,
               ),
-              body:Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Form(
-                  key:_formKey,
-                  child: Column(
+            ),
+          ),
+          body: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  TextFormField(
+                    controller: _emailController,
+                    validator: (value) => AppValidators.email(value),
+                    decoration: const InputDecoration(
+                      hintText: AppStrings.email,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _passwordController,
+                    validator: (value) => AppValidators.password(value),
+                    obscureText: true,
+                    decoration: const InputDecoration(
+                      hintText: AppStrings.password,
+                    ),
+                  ),
 
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                  const SizedBox(height: 16),
+                  Row(
                     children: [
-
-                      TextFormField(
-                        controller: _emailController,
-                        validator: (value) => AppValidators.email(value),
-                        decoration: const InputDecoration(
-                          hintText: AppStrings.email,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      TextFormField(
-                        controller: _passwordController,
-                        validator: (value) => AppValidators.password(value),
-                        obscureText: true,
-                        decoration: const InputDecoration(
-                          hintText: AppStrings.password,
-                        ),
-                      ),
-
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          ValueListenableBuilder<bool>(
-                            valueListenable: _rememberMe,
-                            builder: (context, value, _) {
-                              return Checkbox(
-                                value: value,
-                                onChanged: (v) => _rememberMe.value = v ?? false,
-                              );
-                            },
-                          ),
-                          const Text(AppStrings.rememberMe,
-                              style: TextStyle(
-
-                                fontWeight: FontWeight.w400,
-                              )
-                          ),
-                          const Spacer(),
-                          TextButton(
-                            onPressed: () {
-                              context.push(AppRoutes.forgetPassword);
-                            },
-                            child: const Text(AppStrings.forgetPassword),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-
-                      BlocConsumer<LoginCubit, LoginState>(
-                        listenWhen: (prev, curr) =>
-                        prev.userLoginState != curr.userLoginState,
-                        listener: (context, state) {
-                          if (state.userLoginState.errMsg != null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(state.userLoginState.errMsg!),
-                                backgroundColor: AppColors.error,
-                              ),
-                            );
-                          }
-                          if (state.userLoginState.data != null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(AppStrings.successLogin),
-                                backgroundColor: AppColors.blue90,
-                              ),
-                            );
-                            context.go(AppRoutes.home);
-                          }
-                        },
-                        builder: (context, state) {
-                          final isLoading = state.userLoginState.isLoading ;
-                          return ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              minimumSize: const Size.fromHeight(50),
-                            ),
-                            onPressed: isLoading? null : () {
-                              if (_formKey.currentState!.validate()) {
-
-                                context.read<LoginCubit>().doEvent(
-                                  UserLoginEvent(
-                                    _emailController.text,
-                                    _passwordController.text,
-                                    rememberMe: _rememberMe.value,
-                                  ),
-
-                                );
-
-                              }
-                            },
-                            child: isLoading ? const CircularProgressIndicator()
-                                : const Text(AppStrings.login),
+                      ValueListenableBuilder<bool>(
+                        valueListenable: _rememberMe,
+                        builder: (context, value, _) {
+                          return Checkbox(
+                            value: value,
+                            onChanged: (v) => _rememberMe.value = v ?? false,
                           );
                         },
                       ),
-                      const SizedBox(height: 16),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text(AppStrings.donotHaveAccount,
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w400,
-                              )
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              context.push(AppRoutes.register);
-                            },
-                            child:  Text(AppStrings.signUp),
-                          ),
-                        ],
+                      const Text(
+                        AppStrings.rememberMe,
+                        style: TextStyle(fontWeight: FontWeight.w400),
                       ),
-
+                      const Spacer(),
+                      TextButton(
+                        onPressed: () {
+                          context.push(AppRoutes.forgetPassword);
+                        },
+                        child: const Text(AppStrings.forgetPassword),
+                      ),
                     ],
                   ),
-                ),
-              )
+                  const SizedBox(height: 16),
+
+                  BlocConsumer<LoginCubit, LoginState>(
+                    listenWhen: (prev, curr) =>
+                        prev.userLoginState != curr.userLoginState,
+                    listener: (context, state) {
+                      if (state.userLoginState.errMsg != null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(state.userLoginState.errMsg!),
+                            backgroundColor: AppColors.error,
+                          ),
+                        );
+                      }
+                      if (state.userLoginState.data != null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(AppStrings.successLogin),
+                            backgroundColor: AppColors.blue90,
+                          ),
+                        );
+                        context.go(AppRoutes.home);
+                      }
+                    },
+                    builder: (context, state) {
+                      final isLoading = state.userLoginState.isLoading;
+                      return ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(50),
+                        ),
+                        onPressed: isLoading
+                            ? null
+                            : () {
+                                if (_formKey.currentState!.validate()) {
+                                  context.read<LoginCubit>().doEvent(
+                                    UserLoginEvent(
+                                      _emailController.text,
+                                      _passwordController.text,
+                                      rememberMe: _rememberMe.value,
+                                    ),
+                                  );
+                                }
+                              },
+                        child: isLoading
+                            ? const CircularProgressIndicator()
+                            : const Text(AppStrings.login),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        AppStrings.donotHaveAccount,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          context.push(AppRoutes.register);
+                        },
+                        child: Text(AppStrings.signUp),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ),
-        )
+        ),
+      ),
     );
   }
 }

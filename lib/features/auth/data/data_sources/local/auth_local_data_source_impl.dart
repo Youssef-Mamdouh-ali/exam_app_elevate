@@ -14,22 +14,18 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
 
   @override
   Future<BaseResponse<String?>> getToken() {
-    return safeApiCall<String?>(
-          () => _storage.read(key: AppKeys.tokenKey),
-    );
+    return safeApiCall<String?>(() => _storage.read(key: AppKeys.tokenKey));
   }
 
   @override
   Future<BaseResponse<void>> removeToken() {
-    return safeApiCall<void>(
-          () => _storage.delete(key:AppKeys.tokenKey),
-    );
+    return safeApiCall<void>(() => _storage.delete(key: AppKeys.tokenKey));
   }
 
   @override
   Future<BaseResponse<void>> saveToken(String token) {
     return safeApiCall<void>(
-          () => _storage.write(key:AppKeys.tokenKey, value: token),
+      () => _storage.write(key: AppKeys.tokenKey, value: token),
     );
   }
 }

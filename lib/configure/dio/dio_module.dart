@@ -2,8 +2,9 @@ import 'package:exam_app_elevate/configure/auth_session/auth_session.dart';
 import 'package:exam_app_elevate/core/constants/api_endpoints.dart';
 import 'package:injectable/injectable.dart';
 import 'package:dio/dio.dart';
+
 @module
-abstract class DioModule{
+abstract class DioModule {
   @singleton
   Dio dio(AuthSession authSession) {
     final dio = Dio(
@@ -28,5 +29,4 @@ abstract class DioModule{
 
     return dio;
   }
-
 }

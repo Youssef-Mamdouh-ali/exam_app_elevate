@@ -19,7 +19,7 @@ abstract final class AuthStrings {
   static const String donotHaveAccount = "Don't have an account?";
   static const String signUp = 'Sign up';
   static const String successLogin = 'Success Login';
-  static const String alreadyHaveAccount ='Already have an account?';
+  static const String alreadyHaveAccount = 'Already have an account?';
 
   // Forget password
   static const String forgetPasswordTitle = 'Forget password';

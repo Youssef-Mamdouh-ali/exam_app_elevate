@@ -8,42 +8,47 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
-class RegisterCubit extends Cubit<RegisterState>{
-
+class RegisterCubit extends Cubit<RegisterState> {
   final RegisterUseCase _registerUseCase;
   RegisterCubit(this._registerUseCase) : super(RegisterState());
 
-  void doEvent(RegisterEvents event){
-
-    switch(event){
-
+  void doEvent(RegisterEvents event) {
+    switch (event) {
       case UserRegisterEvent():
-
         _register(event.model);
         break;
     }
   }
 
-  Future<void> _register(RegisterRequestModel model) async{
-    emit(state.copyWith(userRegisterState: state.userRegisterState?.copyWith(isLoading: true)));
+  Future<void> _register(RegisterRequestModel model) async {
+    emit(
+      state.copyWith(
+        userRegisterState: state.userRegisterState?.copyWith(isLoading: true),
+      ),
+    );
 
-      final response = await _registerUseCase(model);
+    final response = await _registerUseCase(model);
 
-      switch(response){
-        case SuccessBaseResponse<AuthEntity>():
-          emit(state.copyWith(
-              userRegisterState: state.userRegisterState?.copyWith(
-                  isLoading: false,
-                  data: response.data)));
+    switch (response) {
+      case SuccessBaseResponse<AuthEntity>():
+        emit(
+          state.copyWith(
+            userRegisterState: state.userRegisterState?.copyWith(
+              isLoading: false,
+              data: response.data,
+            ),
+          ),
+        );
 
-        case ErrorBaseResponse<AuthEntity>():
-          emit(state.copyWith(
-              userRegisterState: state.userRegisterState?.copyWith(
-                  isLoading: false,
-                  errMsg: response.message)));
-      }
-
-
+      case ErrorBaseResponse<AuthEntity>():
+        emit(
+          state.copyWith(
+            userRegisterState: state.userRegisterState?.copyWith(
+              isLoading: false,
+              errMsg: response.message,
+            ),
+          ),
+        );
+    }
   }
-
 }

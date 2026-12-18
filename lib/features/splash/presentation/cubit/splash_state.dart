@@ -12,5 +12,3 @@ class SplashState extends Equatable {
   // TODO: implement props
   List<Object?> get props => [isLoading];
 }
-
-
