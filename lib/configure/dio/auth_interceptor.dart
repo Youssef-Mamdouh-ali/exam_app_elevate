@@ -5,7 +5,6 @@ import 'token_provider.dart';
 
 class AuthInterceptor extends Interceptor {
   final TokenProvider _tokenProvider;
-
   AuthInterceptor(this._tokenProvider);
 
   @override

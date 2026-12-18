@@ -11,5 +11,7 @@ class AppRoutes {
   static const String profile = '/profile';
   static const String subjectExams = '/subject-exams';
   static const String startExam = '/start-exam';
+  static const String exam = '/exam';
+  static const String examScore = '/exam-score';
 
 }

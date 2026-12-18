@@ -3,43 +3,27 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'exam_model.g.dart';
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable()
 class ExamModel {
   @JsonKey(name: '_id')
-  final String id;
+  final String? id;
+  final String? title;
+  final int? duration;
+  final int? numberOfQuestions;
 
-  final String title;
-
-  final int duration;
-
-  final String subject;
-
-  final int numberOfQuestions;
-
-  final bool active;
-
-  final DateTime createdAt;
-
-  ExamModel({
-    required this.id,
-    required this.title,
-    required this.duration,
-    required this.subject,
-    required this.numberOfQuestions,
-    required this.active,
-    required this.createdAt,
-  });
+  ExamEntity toEntity() {
+    return ExamEntity(
+      id: id ?? '',
+      title: title ?? '',
+      duration: duration ?? 0,
+      subjectId: '',
+      numberOfQuestions: numberOfQuestions ?? 0,
+    );
+  }
+  ExamModel({this.id, this.title, this.duration, this.numberOfQuestions});
 
   factory ExamModel.fromJson(Map<String, dynamic> json) =>
       _$ExamModelFromJson(json);
-}
 
-extension ExamModelMapper on ExamModel {
-  ExamEntity toEntity() => ExamEntity(
-    id: id,
-    title: title,
-    duration: duration,
-    subjectId: subject,
-    numberOfQuestions: numberOfQuestions,
-  );
+  Map<String, dynamic> toJson() => _$ExamModelToJson(this);
 }

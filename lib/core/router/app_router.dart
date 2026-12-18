@@ -3,7 +3,11 @@ import 'package:exam_app_elevate/features/auth/presentation/forget_password/view
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/reset_password_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/verify_code_view.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entities/exam_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/subject_entity.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_questions/views/exam_questions_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_score/models/exam_score_args.dart';
+import 'package:exam_app_elevate/features/exam/presentation/exam_score/views/exam_score_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/explore/views/explore_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/start_exam/views/start_exam_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/subject_exams/views/subject_exams_view.dart';
@@ -15,7 +19,7 @@ class AppRouter {
   AppRouter._();
 
   static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.explore,
+    initialLocation: AppRoutes.exam,
     routes: [
       GoRoute(
         path: AppRoutes.forgetPassword,
@@ -48,6 +52,17 @@ class AppRouter {
           final exam = state.extra as ExamEntity;
           return StartExamView(exam: exam);
         },
+      ),GoRoute(
+        path: AppRoutes.exam,
+        builder: (context, state) {
+          final  examId = state.extra as String? ?? '';
+          return ExamQuestionsView(examId: examId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.examScore,
+        builder: (context, state) =>
+            ExamScoreView(args: state.extra as ExamScoreArgs),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
