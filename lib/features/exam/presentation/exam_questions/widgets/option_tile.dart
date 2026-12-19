@@ -30,16 +30,16 @@ class OptionTile extends StatelessWidget {
               IgnorePointer(
                 child: isMultiple
                     ? Checkbox(
-                  value: isSelected,
-                  onChanged: (_) {},
-                  activeColor: AppColors.blueBase,
-                )
+                        value: isSelected,
+                        onChanged: (_) {},
+                        activeColor: AppColors.blueBase,
+                      )
                     : Radio<bool>(
-                  value: true,
-                  groupValue: isSelected,
-                  onChanged: (_) {},
-                  activeColor: AppColors.blueBase,
-                ),
+                        value: true,
+                        groupValue: isSelected,
+                        onChanged: (_) {},
+                        activeColor: AppColors.blueBase,
+                      ),
               ),
               const SizedBox(width: 4),
               Expanded(

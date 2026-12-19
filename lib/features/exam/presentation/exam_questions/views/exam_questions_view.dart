@@ -76,9 +76,9 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
   }
 
   Future<void> _onResult(
-      BuildContext context,
-      ExamQuestionsStates state,
-      ) async {
+    BuildContext context,
+    ExamQuestionsStates state,
+  ) async {
     if (state.isTimeOut) {
       await _showTimeOutDialog(context);
       if (!context.mounted) return;
@@ -111,8 +111,8 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<ExamQuestionsCubit>()
-        ..doEvent(GetExamQuestions(widget.examId)),
+      create: (_) =>
+          getIt<ExamQuestionsCubit>()..doEvent(GetExamQuestions(widget.examId)),
       child: Builder(
         builder: (context) {
           return MultiBlocListener(
@@ -127,8 +127,7 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
               ),
               BlocListener<ExamQuestionsCubit, ExamQuestionsStates>(
                 listenWhen: (p, c) =>
-                c.submitErrMsg != null &&
-                    p.submitErrMsg != c.submitErrMsg,
+                    c.submitErrMsg != null && p.submitErrMsg != c.submitErrMsg,
                 listener: _onSubmitError,
               ),
             ],
@@ -164,9 +163,7 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
                                 ElevatedButton(
                                   onPressed: () => context
                                       .read<ExamQuestionsCubit>()
-                                      .doEvent(
-                                    GetExamQuestions(widget.examId),
-                                  ),
+                                      .doEvent(GetExamQuestions(widget.examId)),
                                   child: const Text(AppStrings.retry),
                                 ),
                               ],
@@ -185,8 +182,11 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            BlocSelector<ExamQuestionsCubit,
-                                ExamQuestionsStates, int>(
+                            BlocSelector<
+                              ExamQuestionsCubit,
+                              ExamQuestionsStates,
+                              int
+                            >(
                               selector: (s) => s.currentIndex,
                               builder: (_, index) => QuestionProgress(
                                 current: index + 1,
@@ -203,10 +203,12 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
                                     .doEvent(QuestionChanged(i)),
                               ),
                             ),
-                            BlocBuilder<ExamQuestionsCubit,
-                                ExamQuestionsStates>(
+                            BlocBuilder<
+                              ExamQuestionsCubit,
+                              ExamQuestionsStates
+                            >(
                               buildWhen: (p, c) =>
-                              p.currentIndex != c.currentIndex ||
+                                  p.currentIndex != c.currentIndex ||
                                   p.isCurrentAnswered != c.isCurrentAnswered ||
                                   p.isSubmitting != c.isSubmitting,
                               builder: (context, s) {
@@ -217,10 +219,11 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
                                   onBack: s.isFirst || s.isSubmitting
                                       ? null
                                       : () => context
-                                      .read<ExamQuestionsCubit>()
-                                      .doEvent(PreviousQuestion()),
-                                  onNext:
-                                  canGoNext ? () => _onNext(context) : null,
+                                            .read<ExamQuestionsCubit>()
+                                            .doEvent(PreviousQuestion()),
+                                  onNext: canGoNext
+                                      ? () => _onNext(context)
+                                      : null,
                                   nextLabel: s.isLast
                                       ? AppStrings.submit
                                       : AppStrings.next,

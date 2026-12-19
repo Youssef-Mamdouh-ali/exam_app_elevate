@@ -10,5 +10,5 @@ class ResetPasswordRequestModel {
 
   ResetPasswordRequestModel({required this.email, required this.newPassword});
 
-  Map<String,dynamic> toJson() => _$ResetPasswordRequestModelToJson(this);
+  Map<String, dynamic> toJson() => _$ResetPasswordRequestModelToJson(this);
 }

@@ -1,19 +1,25 @@
 class ApiEndpoints {
   ApiEndpoints._();
 
-  static const String baseUrl = 'https://exam.elevateegy.com/';
+  static const String baseUrl = 'https://exam.elevateegy.com/api/v1/';
 
   // Auth
-  static const String forgotPassword = 'api/v1/auth/forgotPassword';
-  static const String verifyResetCode = 'api/v1/auth/verifyResetCode';
-  static const String resetPassword = 'api/v1/auth/resetPassword';
+  static const String login = 'auth/signin';
+  static const String signup = 'auth/signup';
+  static const String forgotPassword = 'auth/forgotPassword';
+  static const String verifyResetCode = 'auth/verifyResetCode';
+  static const String resetPassword = 'auth/resetPassword';
+
+  // Profile
+  static const String profileData = 'auth/profileData';
+  static const String updateProfile = 'auth/editProfile';
+  static const String changePassword = 'auth/changePassword';
 
   // Explore
-  static const String getAllSubjects = 'api/v1/subjects';
-  static const String getAllExams = 'api/v1/exams';
-
+  static const String getAllSubjects = 'subjects';
+  static const String getAllExams = 'exams';
 
   // Exam
-  static const String getQuestions = 'api/v1/questions';
-  static const checkQuestions = 'api/v1/questions/check';
+  static const String getQuestions = 'questions';
+  static const String checkQuestions = 'questions/check';
 }

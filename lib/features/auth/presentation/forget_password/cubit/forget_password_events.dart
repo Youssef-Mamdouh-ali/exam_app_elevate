@@ -5,4 +5,3 @@ class SendEmailEvent extends ForgetPasswordEvent {
 
   SendEmailEvent(this.email);
 }
-

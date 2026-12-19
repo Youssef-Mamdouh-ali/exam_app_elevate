@@ -14,8 +14,9 @@ class ExamQuestionsStates extends Equatable {
   final String? submitErrMsg;
 
   const ExamQuestionsStates({
-    this.questionsState =
-    const BaseState<List<QuestionEntity>>(isLoading: true),
+    this.questionsState = const BaseState<List<QuestionEntity>>(
+      isLoading: true,
+    ),
     this.selectedAnswers = const {},
     this.remainingSeconds = 0,
     this.result,
@@ -60,18 +61,16 @@ class ExamQuestionsStates extends Equatable {
     String? submitErrMsg,
     bool clearResult = false,
     bool clearSubmitError = false,
-  }) =>
-      ExamQuestionsStates(
-        questionsState: questionsState ?? this.questionsState,
-        selectedAnswers: selectedAnswers ?? this.selectedAnswers,
-        remainingSeconds: remainingSeconds ?? this.remainingSeconds,
-        result: clearResult ? null : result ?? this.result,
-        currentIndex: currentIndex ?? this.currentIndex,
-        isTimeOut: isTimeOut ?? this.isTimeOut,
-        isSubmitting: isSubmitting ?? this.isSubmitting,
-        submitErrMsg:
-        clearSubmitError ? null : submitErrMsg ?? this.submitErrMsg,
-      );
+  }) => ExamQuestionsStates(
+    questionsState: questionsState ?? this.questionsState,
+    selectedAnswers: selectedAnswers ?? this.selectedAnswers,
+    remainingSeconds: remainingSeconds ?? this.remainingSeconds,
+    result: clearResult ? null : result ?? this.result,
+    currentIndex: currentIndex ?? this.currentIndex,
+    isTimeOut: isTimeOut ?? this.isTimeOut,
+    isSubmitting: isSubmitting ?? this.isSubmitting,
+    submitErrMsg: clearSubmitError ? null : submitErrMsg ?? this.submitErrMsg,
+  );
 
   @override
   List<Object?> get props => [

@@ -21,7 +21,9 @@ class ExamNavigationBar extends StatelessWidget {
       children: [
         Expanded(child: BackExamButton(onPressed: onBack)),
         const SizedBox(width: 12),
-        Expanded(child: NextExamButton(label: nextLabel, onPressed: onNext)),
+        Expanded(
+          child: NextExamButton(label: nextLabel, onPressed: onNext),
+        ),
       ],
     );
   }

@@ -6,7 +6,6 @@ import 'package:exam_app_elevate/features/exam/data/models/question_model.dart';
 abstract interface class QuestionsRemoteDataSource {
   Future<BaseResponse<List<QuestionModel>>> getQuestions(String examId);
   Future<BaseResponse<CheckQuestionsResponseModel>> checkQuestions(
-      CheckQuestionsRequestModel body,
-      );
-
+    CheckQuestionsRequestModel body,
+  );
 }

@@ -28,6 +28,8 @@ class AppStrings {
   static const incorrect = 'Incorrect';
   static const showResults = 'Show results';
   static const startAgain = 'Start again';
+  // Splash
+  static const String splashTitle = 'Exam';
   // Login
 
   static const String login = 'Login';
@@ -42,6 +44,21 @@ class AppStrings {
   static const String signUp = 'Sign up';
   static const String fontName = 'Roboto';
   static const String message = 'message';
+  static const String userName = 'Username';
+  static const String enterUserName = 'Enter your username';
+  static const String firstName = 'First  name';
+  static const String enterFirstName = 'Enter your first name';
+  static const String lastName = 'Last name';
+  static const String enterLastName = 'Enter your last name';
+  static const String confirmPassword = 'Confirm password';
+  static const String enterConfirmPassword = 'Enter your confirm password';
+  static const String phoneNumber = 'Phone number';
+  static const String enterPhoneNumber = 'Enter your phone number';
+  static const String alreadyHaveAccount = 'Already have an account?';
+  static const String invalidName = 'Name is not valid';
+  static const String invalidPhoneNumber = 'Phone number is not valid';
+  // Success
+  static const String successLogin = 'Success Login';
 
   // Errors
   static const String noInternet =
@@ -72,7 +89,7 @@ class AppStrings {
       'Password must not be empty and must contain 6 characters with upper case letter and one number at least';
   static const String newPassword = 'New password';
   static const String enterNewPassword = 'Enter your password';
-  static const String confirmPassword = 'Confirm password';
+
   static const String invalidPassword = 'Password is not valid';
   static const String passwordsDoNotMatch = 'Passwords do not match';
 

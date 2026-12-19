@@ -3,7 +3,11 @@ import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:flutter/material.dart';
 
 class QuestionProgress extends StatelessWidget {
-  const QuestionProgress({super.key, required this.current, required this.total});
+  const QuestionProgress({
+    super.key,
+    required this.current,
+    required this.total,
+  });
 
   final int current; // 1-based
   final int total;
@@ -12,8 +16,10 @@ class QuestionProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text('${AppStrings.questionProgress} $current ${AppStrings.of} $total',
-            style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          '${AppStrings.questionProgress} $current ${AppStrings.of} $total',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         const SizedBox(height: 8),
         LinearProgressIndicator(
           value: current / total,

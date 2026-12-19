@@ -1,5 +1,6 @@
 import 'package:exam_app_elevate/core/constants/app_colors.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
+import 'package:exam_app_elevate/core/router/app_routes.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/exam_entity.dart';
 import 'package:exam_app_elevate/features/exam/presentation/subject_exams/widgets/exam_card.dart';
 import 'package:flutter/material.dart';
@@ -17,10 +18,8 @@ class StartExamView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {
-            context.pop();
-          },
-          icon: Icon(Icons.arrow_back_ios, size: 20),
+          onPressed: () => context.pop(),
+          icon: const Icon(Icons.arrow_back_ios, size: 20),
         ),
       ),
       body: SafeArea(
@@ -28,14 +27,12 @@ class StartExamView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: ExamCard(exam: exam, onTap: () {}),
             ),
-
             const Divider(color: AppColors.blue10, thickness: 0.5),
-
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -54,13 +51,12 @@ class StartExamView extends StatelessWidget {
                         ],
                       ),
                     ),
-                  SizedBox(height: 48),
+                  const SizedBox(height: 48),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () {
-                        // TODO: Navigate to exam
-                      },
+                      onPressed: () =>
+                          context.push(AppRoutes.exam, extra: exam.id),
                       child: const Text(AppStrings.start),
                     ),
                   ),

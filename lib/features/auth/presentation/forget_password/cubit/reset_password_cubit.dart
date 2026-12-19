@@ -1,7 +1,6 @@
 import 'package:exam_app_elevate/configure/base_response/base_response.dart';
 import 'package:exam_app_elevate/configure/base_state/base_state.dart';
 import 'package:exam_app_elevate/features/auth/domain/use_cases/reset_password_use_case.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -45,6 +44,4 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
         );
     }
   }
-
-
 }

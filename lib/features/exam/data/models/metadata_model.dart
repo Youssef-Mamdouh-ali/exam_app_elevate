@@ -1,6 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
 part 'metadata_model.g.dart';
+
 @JsonSerializable(createToJson: false)
 class MetadataModel {
   final int currentPage;

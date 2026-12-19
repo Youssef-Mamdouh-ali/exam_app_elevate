@@ -15,15 +15,13 @@ class ErrorBaseResponse<T> extends BaseResponse<T> {
   ErrorBaseResponse(this.message);
 
   ErrorBaseResponse.fromError(Object? error)
-      : message = error == null
-      ? AppStrings.somethingWentWrong
-      : _getErrorMsg(error);
+    : message = error == null
+          ? AppStrings.somethingWentWrong
+          : _getErrorMsg(error);
 
   static String _getErrorMsg(Object error) {
-
     if (error is DioException) {
       switch (error.type) {
-
         case DioExceptionType.connectionTimeout:
         case DioExceptionType.sendTimeout:
         case DioExceptionType.receiveTimeout:

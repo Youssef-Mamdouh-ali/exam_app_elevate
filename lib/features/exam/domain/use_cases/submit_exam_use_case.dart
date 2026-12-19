@@ -22,7 +22,7 @@ class SubmitExamUseCase {
       final keys = selectedAnswers[question.id];
       final hasAnswer = keys != null && keys.isNotEmpty;
 
-      return AnswerSubmissionParams (
+      return AnswerSubmissionParams(
         questionId: question.id,
         answer: hasAnswer ? keys.join(',') : _emptyAnswer,
       );

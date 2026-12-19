@@ -1,7 +1,6 @@
 import 'package:exam_app_elevate/core/constants/app_colors.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 
-
 import 'package:flutter/material.dart';
 
 class ExamConfirmDialog extends StatelessWidget {
@@ -17,11 +16,11 @@ class ExamConfirmDialog extends StatelessWidget {
   });
 
   static Future<bool?> show(
-      BuildContext context, {
-        required String title,
-        required String message,
-        bool isDestructive = false,
-      }) {
+    BuildContext context, {
+    required String title,
+    required String message,
+    bool isDestructive = false,
+  }) {
     return showDialog<bool>(
       context: context,
       builder: (_) => ExamConfirmDialog(

@@ -29,6 +29,12 @@ class QuestionEntity extends Equatable {
       type == QuestionType.multipleChoice || correctKeys.length > 1;
 
   @override
-  List<Object?> get props =>
-      [id, question, answers, type, examDuration, correct];
+  List<Object?> get props => [
+    id,
+    question,
+    answers,
+    type,
+    examDuration,
+    correct,
+  ];
 }

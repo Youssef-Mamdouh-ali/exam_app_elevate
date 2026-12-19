@@ -7,6 +7,7 @@ import 'core/theme/app_theme.dart';
 
 void main() {
   configureDependencies(env: AppEnvironment.dev);
+
   runApp(const ExamApp());
 }
 

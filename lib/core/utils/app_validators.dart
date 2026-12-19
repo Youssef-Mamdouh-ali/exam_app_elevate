@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/core/constants/app_strings.dart';
+import 'package:exam_app_elevate/core/constants/app_strings/validation_strings.dart';
 
 class AppValidators {
   AppValidators._();
@@ -7,30 +7,64 @@ class AppValidators {
     r'^[\w\.\-+]+@([\w\-]+\.)+[\w\-]{2,}$',
   );
 
-  static bool isValidEmail(String email) => _emailRegex.hasMatch(email.trim());
+  static final RegExp _passwordRegex = RegExp(
+    r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$',
+  );
 
-  static String? email(String? value) {
-    if (value == null || value.trim().isEmpty || !isValidEmail(value)) {
-      return AppStrings.invalidEmail;
+  static final RegExp _phoneNumberRegex = RegExp(r'^01[0125][0-9]{8}$');
+
+  static String? validateUsername(String? value) {
+    if (value == null || value.isEmpty) {
+      return ValidationStrings.invalidUsername;
     }
     return null;
   }
 
-  static final RegExp _passwordRegex = RegExp(r'^(?=.*[A-Z])(?=.*\d).{6,}$');
+  static String? validateName(String? value) {
+    if (value == null || value.isEmpty) {
+      return ValidationStrings.invalidName;
+    }
+    return null;
+  }
+
+  static String? validatePhoneNumber(String? value) {
+    final phone = value?.trim() ?? '';
+    if (!_phoneNumberRegex.hasMatch(phone)) {
+      return ValidationStrings.invalidPhoneNumber;
+    }
+    return null;
+  }
+
+  static bool isValidEmail(String email) => _emailRegex.hasMatch(email.trim());
 
   static bool isValidPassword(String password) =>
       _passwordRegex.hasMatch(password);
 
+  static String? email(String? value) {
+    if (value == null || !isValidEmail(value)) {
+      return ValidationStrings.invalidEmail;
+    }
+    return null;
+  }
+
   static String? password(String? value) {
-    if (value == null || value.isEmpty || !isValidPassword(value)) {
-      return AppStrings.invalidPassword;
+    if (value == null || !isValidPassword(value)) {
+      return ValidationStrings.invalidPassword;
+    }
+    return null;
+  }
+
+  /// For fields that only need to be filled (e.g. the current password).
+  static String? requiredField(String? value) {
+    if (value == null || value.isEmpty) {
+      return ValidationStrings.fieldRequired;
     }
     return null;
   }
 
   static String? Function(String?) confirmPassword(String original) {
     return (value) {
-      if (value != original) return AppStrings.passwordsDoNotMatch;
+      if (value != original) return ValidationStrings.passwordsDoNotMatch;
       return null;
     };
   }

@@ -1,5 +1,5 @@
 import 'package:exam_app_elevate/core/constants/app_colors.dart';
-import 'package:exam_app_elevate/core/constants/app_strings.dart';
+import 'package:exam_app_elevate/core/constants/app_strings/app_fonts.dart';
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -35,33 +35,19 @@ class AppTheme {
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
+      floatingLabelBehavior: FloatingLabelBehavior.always,
       hintStyle: const TextStyle(color: AppColors.placeHolder),
       labelStyle: const TextStyle(color: AppColors.black50),
       floatingLabelStyle: const TextStyle(color: AppColors.black50),
       errorStyle: const TextStyle(color: AppColors.error),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: AppColors.black40),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: AppColors.black40),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: AppColors.blueBase),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: AppColors.error),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: AppColors.error),
-      ),
+      border: _inputBorder(AppColors.black40),
+      enabledBorder: _inputBorder(AppColors.black40),
+      focusedBorder: _inputBorder(AppColors.blueBase),
+      errorBorder: _inputBorder(AppColors.error),
+      focusedErrorBorder: _inputBorder(AppColors.error),
     ),
-    fontFamily: AppStrings.fontName,
+    fontFamily: AppFonts.fontName,
     textTheme: const TextTheme(
       titleLarge: TextStyle(
         fontSize: 20,
@@ -98,5 +84,10 @@ class AppTheme {
         );
       }),
     ),
+  );
+
+  static OutlineInputBorder _inputBorder(Color color) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(4),
+    borderSide: BorderSide(color: color),
   );
 }

@@ -10,10 +10,7 @@ class QuestionResponse {
   final String message;
   final List<QuestionModel> questions;
 
-  QuestionResponse({
-    required this.message,
-    required this.questions,
-  });
+  QuestionResponse({required this.message, required this.questions});
 
   factory QuestionResponse.fromJson(Map<String, dynamic> json) =>
       _$QuestionResponseFromJson(json);

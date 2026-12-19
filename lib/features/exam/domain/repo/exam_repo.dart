@@ -10,7 +10,7 @@ abstract interface class ExamRepo {
   Future<BaseResponse<List<ExamEntity>>> getExamsBySubject(String subjectId);
   Future<BaseResponse<List<QuestionEntity>>> getQuestions(String examId);
   Future<BaseResponse<ExamResult>> checkQuestions(
-      List<AnswerSubmissionParams > answers,
-      int timeTaken,
-      );
+    List<AnswerSubmissionParams> answers,
+    int timeTaken,
+  );
 }

@@ -23,16 +23,20 @@ class ScorePainter extends CustomPainter {
     final correctSweep = 2 * math.pi * correctRatio;
     final incorrectSweep = 2 * math.pi - correctSweep;
 
-
     if (correctSweep > 0) {
       paint.color = AppColors.blueBase;
       canvas.drawArc(arcRect, start, correctSweep, false, paint);
     }
 
-
     if (incorrectSweep > 0) {
       paint.color = AppColors.error;
-      canvas.drawArc(arcRect, start + correctSweep, incorrectSweep, false, paint);
+      canvas.drawArc(
+        arcRect,
+        start + correctSweep,
+        incorrectSweep,
+        false,
+        paint,
+      );
     }
   }
 

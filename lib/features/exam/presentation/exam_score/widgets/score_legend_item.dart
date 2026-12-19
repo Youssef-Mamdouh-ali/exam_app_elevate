@@ -30,10 +30,7 @@ class ScoreLegendItem extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: color),
           ),
-          child: Text(
-            '$count',
-            style: TextStyle(color: color, fontSize: 12),
-          ),
+          child: Text('$count', style: TextStyle(color: color, fontSize: 12)),
         ),
       ],
     );

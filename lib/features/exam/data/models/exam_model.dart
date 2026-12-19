@@ -20,6 +20,7 @@ class ExamModel {
       numberOfQuestions: numberOfQuestions ?? 0,
     );
   }
+
   ExamModel({this.id, this.title, this.duration, this.numberOfQuestions});
 
   factory ExamModel.fromJson(Map<String, dynamic> json) =>

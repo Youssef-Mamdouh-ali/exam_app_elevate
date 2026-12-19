@@ -17,7 +17,7 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
   Timer? _timer;
 
   ExamQuestionsCubit(this._getQuestionsUseCase, this._submitExamUseCase)
-      : super(const ExamQuestionsStates());
+    : super(const ExamQuestionsStates());
 
   void doEvent(ExamQuestionsEvents event) {
     switch (event) {
@@ -56,19 +56,21 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
   Future<void> _getQuestions(String examId) async {
     _timer?.cancel();
 
-    emit(state.copyWith(
-      questionsState: state.questionsState.copyWith(
-        isLoading: true,
-        errMsg: null,
+    emit(
+      state.copyWith(
+        questionsState: state.questionsState.copyWith(
+          isLoading: true,
+          errMsg: null,
+        ),
+        selectedAnswers: {},
+        remainingSeconds: 0,
+        currentIndex: 0,
+        isTimeOut: false,
+        isSubmitting: false,
+        clearResult: true,
+        clearSubmitError: true,
       ),
-      selectedAnswers: {},
-      remainingSeconds: 0,
-      currentIndex: 0,
-      isTimeOut: false,
-      isSubmitting: false,
-      clearResult: true,
-      clearSubmitError: true,
-    ));
+    );
 
     final response = await _getQuestionsUseCase(examId);
 
@@ -76,22 +78,26 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
 
     switch (response) {
       case SuccessBaseResponse<List<QuestionEntity>>():
-        emit(state.copyWith(
-          questionsState: state.questionsState.copyWith(
-            isLoading: false,
-            data: response.data,
+        emit(
+          state.copyWith(
+            questionsState: state.questionsState.copyWith(
+              isLoading: false,
+              data: response.data,
+            ),
           ),
-        ));
-        final list = response.data ?? [];
+        );
+        final list = response.data;
         if (list.isNotEmpty) _startTimer(list.first.examDuration);
 
       case ErrorBaseResponse<List<QuestionEntity>>():
-        emit(state.copyWith(
-          questionsState: state.questionsState.copyWith(
-            isLoading: false,
-            errMsg: response.message,
+        emit(
+          state.copyWith(
+            questionsState: state.questionsState.copyWith(
+              isLoading: false,
+              errMsg: response.message,
+            ),
           ),
-        ));
+        );
     }
   }
 
@@ -140,9 +146,11 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
         ..add(event.answerKey);
     }
 
-    emit(state.copyWith(
-      selectedAnswers: {...state.selectedAnswers, question.id: current},
-    ));
+    emit(
+      state.copyWith(
+        selectedAnswers: {...state.selectedAnswers, question.id: current},
+      ),
+    );
   }
 
   Future<void> _submit() async {
@@ -167,10 +175,9 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
         _timer?.cancel();
         emit(state.copyWith(isSubmitting: false, result: response.data));
       case ErrorBaseResponse<ExamResult>():
-        emit(state.copyWith(
-          isSubmitting: false,
-          submitErrMsg: response.message,
-        ));
+        emit(
+          state.copyWith(isSubmitting: false, submitErrMsg: response.message),
+        );
     }
   }
 

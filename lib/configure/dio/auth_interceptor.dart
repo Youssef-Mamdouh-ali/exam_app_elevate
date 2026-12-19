@@ -1,18 +1,15 @@
 import 'package:dio/dio.dart';
-import 'package:exam_app_elevate/core/constants/Api_headers.dart';
-
-import 'token_provider.dart';
+import 'package:exam_app_elevate/configure/auth_session/auth_session.dart';
+import 'package:exam_app_elevate/core/constants/api_headers.dart';
 
 class AuthInterceptor extends Interceptor {
-  final TokenProvider _tokenProvider;
-  AuthInterceptor(this._tokenProvider);
+  final AuthSession _authSession;
+
+  AuthInterceptor(this._authSession);
 
   @override
-  Future<void> onRequest(
-    RequestOptions options,
-    RequestInterceptorHandler handler,
-  ) async {
-    final token = await _tokenProvider.getToken();
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    final token = _authSession.token;
     if (token != null && token.isNotEmpty) {
       options.headers[ApiHeaders.token] = token;
     }

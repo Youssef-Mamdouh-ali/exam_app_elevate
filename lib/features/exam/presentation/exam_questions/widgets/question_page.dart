@@ -14,7 +14,7 @@ class QuestionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selectedKeys = context.select<ExamQuestionsCubit, List<String>>(
-          (cubit) => cubit.state.selectedAnswers[question.id] ?? const [],
+      (cubit) => cubit.state.selectedAnswers[question.id] ?? const [],
     );
 
     return ListView(

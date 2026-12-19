@@ -26,9 +26,5 @@ class SubjectModel {
 }
 
 extension SubjectModelMapper on SubjectModel {
-  SubjectEntity toEntity() => SubjectEntity(
-    id: id,
-    name: name,
-    icon: icon,
-  );
+  SubjectEntity toEntity() => SubjectEntity(id: id, name: name, icon: icon);
 }

@@ -9,9 +9,8 @@ import 'package:retrofit/retrofit.dart';
 
 import '../models/question_response_model.dart';
 
-
-
 part 'exam_api_client.g.dart';
+
 @RestApi()
 abstract class ExamApiClient {
   factory ExamApiClient(Dio dio) = _ExamApiClient;
@@ -21,14 +20,14 @@ abstract class ExamApiClient {
 
   @GET(ApiEndpoints.getAllExams)
   Future<ExamsResponseModel> getExamsBySubject(
-      @Query(ApiParams.subject) String subjectId,
-      );
+    @Query(ApiParams.subject) String subjectId,
+  );
 
   @GET(ApiEndpoints.getQuestions)
   Future<QuestionResponse> getQuestions(@Query('exam') String examId);
 
   @POST(ApiEndpoints.checkQuestions)
   Future<CheckQuestionsResponseModel> checkQuestions(
-      @Body() CheckQuestionsRequestModel body,
-      );
+    @Body() CheckQuestionsRequestModel body,
+  );
 }

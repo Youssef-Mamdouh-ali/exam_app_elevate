@@ -11,9 +11,7 @@ class ShowTimeOutDialog extends StatelessWidget {
     return PopScope(
       canPop: false,
       child: Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -22,14 +20,13 @@ class ShowTimeOutDialog extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                   Image.asset(AppImage.timeFinal, width: 64, height: 100),
+                  Image.asset(AppImage.timeFinal, width: 64, height: 100),
                   const SizedBox(width: 12),
                   Text(
                     AppStrings.timeOut,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleLarge
-                        ?.copyWith(color: AppColors.error),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleLarge?.copyWith(color: AppColors.error),
                   ),
                 ],
               ),

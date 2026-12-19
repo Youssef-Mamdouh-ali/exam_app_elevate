@@ -23,8 +23,11 @@ class ExamTimerText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<ExamQuestionsCubit, ExamQuestionsStates,
-        ({int seconds, bool timeOut})>(
+    return BlocSelector<
+      ExamQuestionsCubit,
+      ExamQuestionsStates,
+      ({int seconds, bool timeOut})
+    >(
       selector: (s) => (seconds: s.remainingSeconds, timeOut: s.isTimeOut),
       builder: (context, v) {
         final minutes = (v.seconds ~/ 60).toString().padLeft(2, '0');
