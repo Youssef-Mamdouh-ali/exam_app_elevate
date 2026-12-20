@@ -18,6 +18,7 @@ class AppStrings {
   static const viewScore = 'View score';
   static const questionProgress = 'Question ';
   static const of = ' of ';
+
   static String unansweredMessage(int count) =>
       'You have $count unanswered question(s). Submit anyway?';
 
@@ -28,8 +29,10 @@ class AppStrings {
   static const incorrect = 'Incorrect';
   static const showResults = 'Show results';
   static const startAgain = 'Start again';
+
   // Splash
   static const String splashTitle = 'Exam';
+
   // Login
 
   static const String login = 'Login';
@@ -57,6 +60,7 @@ class AppStrings {
   static const String alreadyHaveAccount = 'Already have an account?';
   static const String invalidName = 'Name is not valid';
   static const String invalidPhoneNumber = 'Phone number is not valid';
+
   // Success
   static const String successLogin = 'Success Login';
 
@@ -118,4 +122,15 @@ class AppStrings {
     'Lorem ipsum dolor sit amet consectetur.',
     'Lorem ipsum dolor sit amet consectetur.',
   ];
+
+  //Answers
+  static const answers = 'Answers';
+  static const attemptNotFound = 'Result not found';
+
+  //Results
+  static const results = 'Results';
+  static const noResultsYet = 'No results yet';
+  static const questions = 'Question';
+  static const correctAnswersIn = 'corrected answers in';
+  static const min = 'min.';
 }

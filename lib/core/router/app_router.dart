@@ -4,7 +4,8 @@ import 'package:exam_app_elevate/features/auth/presentation/forget_password/view
 import 'package:exam_app_elevate/features/auth/presentation/forget_password/views/verify_code_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/login/views/login_view.dart';
 import 'package:exam_app_elevate/features/auth/presentation/register/views/register_view.dart';
-import 'package:exam_app_elevate/features/exam/domain/entities/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/data/models/exam_questions_args.dart';
+import 'package:exam_app_elevate/features/exam/data/models/start_exam_args.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/views/exam_questions_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_score/models/exam_score_args.dart';
@@ -14,6 +15,8 @@ import 'package:exam_app_elevate/features/exam/presentation/start_exam/views/sta
 import 'package:exam_app_elevate/features/exam/presentation/subject_exams/views/subject_exams_view.dart';
 import 'package:exam_app_elevate/features/profile/presentation/views/change_password_view.dart';
 import 'package:exam_app_elevate/features/profile/presentation/views/edit_profile_view.dart';
+import 'package:exam_app_elevate/features/result/presentation/answers/views/answers_view.dart';
+import 'package:exam_app_elevate/features/result/presentation/results_list/views/results_view.dart';
 import 'package:exam_app_elevate/features/splash/presentation/views/splash_view.dart';
 import 'package:exam_app_elevate/layout_view.dart';
 import 'package:flutter/material.dart';
@@ -72,22 +75,23 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.startExam,
-        builder: (context, state) {
-          final exam = state.extra as ExamEntity;
-          return StartExamView(exam: exam);
-        },
+        builder: (context, state) =>
+            StartExamView(args: state.extra as StartExamArgs),
       ),
       GoRoute(
         path: AppRoutes.exam,
-        builder: (context, state) {
-          final examId = state.extra as String? ?? '';
-          return ExamQuestionsView(examId: examId);
-        },
+        builder: (context, state) =>
+            ExamQuestionsView(args: state.extra as ExamQuestionsArgs),
       ),
       GoRoute(
         path: AppRoutes.examScore,
         builder: (context, state) =>
             ExamScoreView(args: state.extra as ExamScoreArgs),
+      ),
+      GoRoute(
+        path: AppRoutes.answers,
+        builder: (context, state) =>
+            AnswersView(attemptId: state.extra as String),
       ),
 
       StatefulShellRoute.indexedStack(
@@ -106,7 +110,7 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: AppRoutes.result,
-                builder: (context, state) => const Placeholder(),
+                builder: (context, state) => const ResultsView(),
               ),
             ],
           ),
