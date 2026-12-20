@@ -1,5 +1,6 @@
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/router/app_routes.dart';
+import 'package:exam_app_elevate/features/exam/data/models/start_exam_args.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/presentation/subject_exams/cubit/subject_exams_states.dart';
 import 'package:exam_app_elevate/features/exam/presentation/subject_exams/widgets/exam_card.dart';
@@ -81,8 +82,10 @@ class _SubjectExamsBody extends StatelessWidget {
                 separatorBuilder: (_, _) => const SizedBox(height: 8),
                 itemBuilder: (context, index) => ExamCard(
                   exam: list[index],
-                  onTap: () =>
-                      context.push(AppRoutes.startExam, extra: list[index]),
+                  onTap: () => context.push(
+                    AppRoutes.startExam,
+                    extra: StartExamArgs(exam: list[index], subjectName: subject.name),
+                  ),
                 ),
               );
             },
