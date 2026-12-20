@@ -1,6 +1,7 @@
 import 'package:exam_app_elevate/configure/di/di.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/router/app_routes.dart';
+import 'package:exam_app_elevate/features/exam/data/models/exam_questions_args.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_cubit.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_events.dart';
 import 'package:exam_app_elevate/features/exam/presentation/exam_questions/cubit/exam_questions_states.dart';
@@ -16,9 +17,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class ExamQuestionsView extends StatefulWidget {
-  final String examId;
+  final ExamQuestionsArgs args;
 
-  const ExamQuestionsView({super.key, required this.examId});
+  const ExamQuestionsView({super.key, required this.args});
 
   @override
   State<ExamQuestionsView> createState() => _ExamQuestionsViewState();
@@ -89,7 +90,11 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
 
     context.pushReplacement(
       AppRoutes.examScore,
-      extra: ExamScoreArgs(score: result, examId: widget.examId),
+      extra: ExamScoreArgs(
+        score: result,
+        examArgs: widget.args,
+        attemptId: state.attemptId ?? '',
+      ),
     );
   }
 
@@ -112,7 +117,7 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) =>
-          getIt<ExamQuestionsCubit>()..doEvent(GetExamQuestions(widget.examId)),
+          getIt<ExamQuestionsCubit>()..doEvent(GetExamQuestions(widget.args)),
       child: Builder(
         builder: (context) {
           return MultiBlocListener(
@@ -163,7 +168,7 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
                                 ElevatedButton(
                                   onPressed: () => context
                                       .read<ExamQuestionsCubit>()
-                                      .doEvent(GetExamQuestions(widget.examId)),
+                                      .doEvent(GetExamQuestions(widget.args)),
                                   child: const Text(AppStrings.retry),
                                 ),
                               ],
