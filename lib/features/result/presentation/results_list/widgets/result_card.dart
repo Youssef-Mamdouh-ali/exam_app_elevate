@@ -24,12 +24,12 @@ class ResultCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${attempt.total} ${AppStrings.questions}',
+              '${attempt.result.total} ${AppStrings.questions}',
               style: textTheme.bodySmall,
             ),
             const SizedBox(height: 4),
             Text(
-              '${attempt.correctCount} ${AppStrings.correctAnswersIn} '
+              '${attempt.result.correct} ${AppStrings.correctAnswersIn} '
                   '${attempt.timeTakenMinutes} ${AppStrings.min}',
               style: textTheme.bodySmall?.copyWith(
                 color: AppColors.blueBase,

@@ -9,31 +9,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class ResultsView extends StatefulWidget {
+class ResultsView extends StatelessWidget {
   const ResultsView({super.key});
 
   @override
-  State<ResultsView> createState() => _ResultsViewState();
-}
-
-class _ResultsViewState extends State<ResultsView> {
-  late final ResultsCubit _cubit;
-
-  @override
-  void initState() {
-    super.initState();
-    _cubit = getIt<ResultsCubit>()..doEvent(LoadResultsEvent());
-  }
-
-  @override
-  void dispose() {
-    _cubit.close();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(value: _cubit, child: const _ResultsBody());
+    return BlocProvider(
+      create: (_) => getIt<ResultsCubit>()..doEvent(LoadResultsEvent()),
+      child: const _ResultsBody(),
+    );
   }
 }
 
@@ -86,8 +70,10 @@ class _ResultsBody extends StatelessWidget {
                   for (final attempt in entry.value) ...[
                     ResultCard(
                       attempt: attempt,
-                      onTap: () =>
-                          context.push(AppRoutes.answers, extra: attempt.id),
+                      onTap: () => context.push(
+                        AppRoutes.answers,
+                        extra: attempt.examId,
+                      ),
                     ),
                     const SizedBox(height: 8),
                   ],

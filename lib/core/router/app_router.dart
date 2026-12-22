@@ -19,7 +19,6 @@ import 'package:exam_app_elevate/features/result/presentation/answers/views/answ
 import 'package:exam_app_elevate/features/result/presentation/results_list/views/results_view.dart';
 import 'package:exam_app_elevate/features/splash/presentation/views/splash_view.dart';
 import 'package:exam_app_elevate/layout_view.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
@@ -59,7 +58,6 @@ class AppRouter {
         },
       ),
 
-      // Splash and login still navigate to /home: send them to the Explore tab.
       GoRoute(path: AppRoutes.home, redirect: (_, _) => AppRoutes.explore),
 
       GoRoute(

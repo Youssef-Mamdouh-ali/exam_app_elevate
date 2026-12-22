@@ -4,11 +4,6 @@ import 'package:exam_app_elevate/features/exam/domain/entities/exam_result_entit
 class ExamScoreArgs {
   final ExamResult score;
   final ExamQuestionsArgs examArgs;
-  final String attemptId;
 
-  const ExamScoreArgs({
-    required this.score,
-    required this.examArgs,
-    required this.attemptId,
-  });
+  const ExamScoreArgs({required this.score, required this.examArgs});
 }

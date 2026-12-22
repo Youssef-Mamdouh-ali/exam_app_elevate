@@ -69,8 +69,14 @@ class _AnswersBody extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               itemCount: attempt.questions.length,
               separatorBuilder: (_, _) => const SizedBox(height: 12),
-              itemBuilder: (_, i) =>
-                  AnswerQuestionCard(question: attempt.questions[i]),
+              itemBuilder: (_, i) {
+                final question = attempt.questions[i];
+                return AnswerQuestionCard(
+                  question: question,
+                  selectedKeys:
+                      attempt.selectedAnswers[question.id] ?? const [],
+                );
+              },
             );
           },
         ),

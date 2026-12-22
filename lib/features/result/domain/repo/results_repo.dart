@@ -6,7 +6,7 @@ abstract interface class ResultsRepo {
 
   Future<BaseResponse<List<ExamAttemptEntity>>> getAttempts();
 
-  Future<BaseResponse<ExamAttemptEntity?>> getAttemptById(String id);
+  Future<BaseResponse<ExamAttemptEntity?>> getAttemptByExamId(String examId);
 
   Stream<void> watchAttempts();
 }

@@ -4,11 +4,11 @@ import 'package:exam_app_elevate/features/result/domain/repo/results_repo.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
-class GetAttemptByIdUseCase {
+class GetAttemptByExamIdUseCase {
   final ResultsRepo _repo;
 
-  GetAttemptByIdUseCase(this._repo);
+  GetAttemptByExamIdUseCase(this._repo);
 
-  Future<BaseResponse<ExamAttemptEntity?>> call(String id) =>
-      _repo.getAttemptById(id);
+  Future<BaseResponse<ExamAttemptEntity?>> call(String examId) =>
+      _repo.getAttemptByExamId(examId);
 }

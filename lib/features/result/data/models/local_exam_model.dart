@@ -1,7 +1,6 @@
-import 'attempt_question_model.dart';
+import 'local_question_model.dart';
 
-class ExamAttemptModel {
-  final String id;
+class LocalExamModel {
   final String examId;
   final String examTitle;
   final String subjectName;
@@ -10,10 +9,9 @@ class ExamAttemptModel {
   final int correctCount;
   final int wrongCount;
   final DateTime finishedAt;
-  final List<AttemptQuestionModel> questions;
+  final List<LocalQuestionModel> questions;
 
-  const ExamAttemptModel({
-    required this.id,
+  const LocalExamModel({
     required this.examId,
     required this.examTitle,
     required this.subjectName,
@@ -24,6 +22,4 @@ class ExamAttemptModel {
     required this.finishedAt,
     required this.questions,
   });
-
-  int get total => correctCount + wrongCount;
 }

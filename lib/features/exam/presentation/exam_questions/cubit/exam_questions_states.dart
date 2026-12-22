@@ -12,7 +12,6 @@ class ExamQuestionsStates extends Equatable {
   final bool isTimeOut;
   final bool isSubmitting;
   final String? submitErrMsg;
-  final String? attemptId;
 
   const ExamQuestionsStates({
     this.questionsState = const BaseState<List<QuestionEntity>>(
@@ -25,7 +24,6 @@ class ExamQuestionsStates extends Equatable {
     this.isTimeOut = false,
     this.isSubmitting = false,
     this.submitErrMsg,
-    this.attemptId,
   });
 
   int get total => questionsState.data?.length ?? 0;
@@ -65,7 +63,6 @@ class ExamQuestionsStates extends Equatable {
     String? submitErrMsg,
     bool clearResult = false,
     bool clearSubmitError = false,
-    String? attemptId
   }) => ExamQuestionsStates(
     questionsState: questionsState ?? this.questionsState,
     selectedAnswers: selectedAnswers ?? this.selectedAnswers,
@@ -75,7 +72,6 @@ class ExamQuestionsStates extends Equatable {
     isTimeOut: isTimeOut ?? this.isTimeOut,
     isSubmitting: isSubmitting ?? this.isSubmitting,
     submitErrMsg: clearSubmitError ? null : submitErrMsg ?? this.submitErrMsg,
-    attemptId: clearResult ? null : attemptId ?? this.attemptId,
   );
 
   @override
@@ -88,6 +84,5 @@ class ExamQuestionsStates extends Equatable {
     isTimeOut,
     isSubmitting,
     submitErrMsg,
-    attemptId
   ];
 }

@@ -90,11 +90,7 @@ class _ExamQuestionsViewState extends State<ExamQuestionsView> {
 
     context.pushReplacement(
       AppRoutes.examScore,
-      extra: ExamScoreArgs(
-        score: result,
-        examArgs: widget.args,
-        attemptId: state.attemptId ?? '',
-      ),
+      extra: ExamScoreArgs(score: result, examArgs: widget.args),
     );
   }
 
