@@ -18,4 +18,6 @@ class AppRoutes {
   static const String examScore = '/exam-score';
 
   static const String changePassword = '/change-password';
+
+  static const String answers = '/answers';
 }

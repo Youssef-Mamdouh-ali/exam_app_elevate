@@ -1,15 +1,19 @@
 import 'package:exam_app_elevate/core/constants/app_colors.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/router/app_routes.dart';
+import 'package:exam_app_elevate/features/exam/data/models/exam_questions_args.dart';
+import 'package:exam_app_elevate/features/exam/data/models/start_exam_args.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/exam_entity.dart';
 import 'package:exam_app_elevate/features/exam/presentation/subject_exams/widgets/exam_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class StartExamView extends StatelessWidget {
-  final ExamEntity exam;
+  final StartExamArgs args;
 
-  const StartExamView({super.key, required this.exam});
+  const StartExamView({super.key, required this.args});
+
+  ExamEntity get exam => args.exam;
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +59,10 @@ class StartExamView extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () =>
-                          context.push(AppRoutes.exam, extra: exam.id),
+                      onPressed: () => context.push(
+                        AppRoutes.exam,
+                        extra: ExamQuestionsArgs(exam: exam, subjectName: args.subjectName),
+                      ),
                       child: const Text(AppStrings.start),
                     ),
                   ),

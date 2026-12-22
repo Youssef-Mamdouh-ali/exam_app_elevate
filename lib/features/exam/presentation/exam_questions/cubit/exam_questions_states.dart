@@ -27,7 +27,9 @@ class ExamQuestionsStates extends Equatable {
   });
 
   int get total => questionsState.data?.length ?? 0;
+
   bool get isFirst => currentIndex == 0;
+
   bool get isLast => total > 0 && currentIndex == total - 1;
 
   QuestionEntity? get currentQuestion {

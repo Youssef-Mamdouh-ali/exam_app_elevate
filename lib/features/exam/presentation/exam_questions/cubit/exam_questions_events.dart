@@ -1,13 +1,14 @@
 import 'package:equatable/equatable.dart';
+import 'package:exam_app_elevate/features/exam/data/models/exam_questions_args.dart';
 
 sealed class ExamQuestionsEvents extends Equatable {}
 
 class GetExamQuestions extends ExamQuestionsEvents {
-  final String examId;
-  GetExamQuestions(this.examId);
+  final ExamQuestionsArgs args;
+  GetExamQuestions(this.args);
 
   @override
-  List<Object?> get props => [examId];
+  List<Object?> get props => [args];
 }
 
 class SubmitExam extends ExamQuestionsEvents {

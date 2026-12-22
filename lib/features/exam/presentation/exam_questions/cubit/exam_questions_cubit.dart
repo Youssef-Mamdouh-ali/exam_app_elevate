@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:exam_app_elevate/configure/base_response/base_response.dart';
+import 'package:exam_app_elevate/features/exam/data/models/exam_questions_args.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/exam_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entities/question_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_questions_use_case.dart';
@@ -15,6 +16,7 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
   final GetQuestionsUseCase _getQuestionsUseCase;
   final SubmitExamUseCase _submitExamUseCase;
   Timer? _timer;
+  ExamQuestionsArgs? _args;
 
   ExamQuestionsCubit(this._getQuestionsUseCase, this._submitExamUseCase)
     : super(const ExamQuestionsStates());
@@ -22,7 +24,7 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
   void doEvent(ExamQuestionsEvents event) {
     switch (event) {
       case GetExamQuestions():
-        _getQuestions(event.examId);
+        _getQuestions(event.args);
       case SelectAnswer():
         _selectAnswer(event);
       case SubmitExam():
@@ -53,7 +55,8 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
     emit(state.copyWith(currentIndex: index));
   }
 
-  Future<void> _getQuestions(String examId) async {
+  Future<void> _getQuestions(ExamQuestionsArgs args) async {
+    _args = args;
     _timer?.cancel();
 
     emit(
@@ -72,7 +75,7 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
       ),
     );
 
-    final response = await _getQuestionsUseCase(examId);
+    final response = await _getQuestionsUseCase(args.exam.id);
 
     if (isClosed) return;
 
@@ -158,11 +161,14 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
 
     emit(state.copyWith(isSubmitting: true, clearSubmitError: true));
 
+    final args = _args!;
     final questions = state.questionsState.data ?? [];
     final totalSeconds = (questions.firstOrNull?.examDuration ?? 0) * 60;
     final timeTaken = ((totalSeconds - state.remainingSeconds) / 60).ceil();
 
     final response = await _submitExamUseCase(
+      exam: args.exam,
+      subjectName: args.subjectName,
       questions: questions,
       selectedAnswers: state.selectedAnswers,
       timeTaken: timeTaken,
@@ -179,11 +185,5 @@ class ExamQuestionsCubit extends Cubit<ExamQuestionsStates> {
           state.copyWith(isSubmitting: false, submitErrMsg: response.message),
         );
     }
-  }
-
-  @override
-  Future<void> close() {
-    _timer?.cancel();
-    return super.close();
   }
 }

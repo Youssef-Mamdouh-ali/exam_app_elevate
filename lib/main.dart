@@ -3,9 +3,12 @@ import 'package:flutter/material.dart';
 
 import 'configure/di/app_environment.dart';
 import 'configure/di/di.dart';
+import 'core/storage/hive_initializer.dart';
 import 'core/theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initHive();
   configureDependencies(env: AppEnvironment.dev);
 
   runApp(const ExamApp());

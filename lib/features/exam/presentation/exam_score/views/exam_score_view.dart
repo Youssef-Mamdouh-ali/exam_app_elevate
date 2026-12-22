@@ -14,11 +14,11 @@ class ExamScoreView extends StatelessWidget {
   const ExamScoreView({super.key, required this.args});
 
   void _onShowResults(BuildContext context) {
-    // TODO: ResultScreen
+    context.push(AppRoutes.answers, extra: args.examArgs.exam.id);
   }
 
   void _onStartAgain(BuildContext context) {
-    context.pushReplacement(AppRoutes.exam, extra: args.examId);
+    context.pushReplacement(AppRoutes.exam, extra: args.examArgs);
   }
 
   @override
